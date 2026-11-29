@@ -5,14 +5,17 @@ extends Node
 signal changed
 
 const Progression = preload("res://scripts/logic/progression.gd")
+const Avatars = preload("res://scripts/data/avatars.gd")
 
 const SAVE_PATH := "user://profiles.json"
 const VERSION := 1
 const MAX_PROFILES := 12
 const MAX_NAME_LENGTH := 14
 
-## Chaque profil : {id, name, avatar_id, created_at, stars, progress: {game_id: {...}},
+## Chaque profil : {id, name, avatar_id, base_avatar_id, created_at, stars, progress: {game_id: {...}},
 ## owned: [objets achetés], equipped: [pièces portées]}
+## `avatar_id` : le personnage joué en ce moment ; `base_avatar_id` : celui choisi à la création,
+## retrouvé quand le joueur retire un personnage pirate acheté.
 var profiles: Array = []
 
 
@@ -42,6 +45,7 @@ func create_profile(player_name: String, avatar_id: String) -> Dictionary:
 		"id": "%d-%d" % [int(Time.get_unix_time_from_system()), randi()],
 		"name": clean_name,
 		"avatar_id": avatar_id,
+		"base_avatar_id": avatar_id,
 		"created_at": int(Time.get_unix_time_from_system()),
 		"stars": 0,
 		"progress": {},
@@ -116,9 +120,31 @@ func set_equipped(profile_id: String, nodes: Array) -> void:
 	_commit()
 
 
-## Les pièces portées par ce joueur.
+## Change le personnage joué : le personnage d'origine, ou un pirate déjà acheté.
+## Faux si le pirate n'est pas dans les objets possédés.
+func set_avatar(profile_id: String, avatar_id: String) -> bool:
+	var profile := get_profile(profile_id)
+
+	if profile.is_empty():
+		return false
+
+	if Avatars.is_paid(avatar_id) and not (profile["owned"] as Array).has(Avatars.owned_id(avatar_id)):
+		return false
+
+	profile["avatar_id"] = avatar_id
+	_commit()
+	return true
+
+
+## Les pièces portées par ce joueur. Un pirate a déjà sa tenue complète : aucune pièce en plus.
+## (Les pièces achetées restent enregistrées et reviennent avec le personnage d'origine.)
 func get_worn(profile_id: String) -> Array:
-	return get_profile(profile_id).get("equipped", [])
+	var profile := get_profile(profile_id)
+
+	if Avatars.is_paid(String(profile.get("avatar_id", ""))):
+		return []
+
+	return profile.get("equipped", [])
 
 
 # ---------- Sauvegarde ----------
@@ -182,14 +208,27 @@ func _sanitize(item: Dictionary) -> Dictionary:
 				"last_played_at": int(p.get("last_played_at", 0)),
 			}
 
+	# Le personnage d'origine est toujours un personnage gratuit. Un pirate non acheté
+	# (sauvegarde modifiée ou restaurée) est remplacé par ce personnage d'origine.
+	var owned := _strings(item.get("owned", []))
+	var avatar_id := str(item.get("avatar_id", "mage"))
+	var base_id := str(item.get("base_avatar_id", avatar_id))
+
+	if Avatars.is_paid(base_id):
+		base_id = String(Avatars.LIST[0]["id"])
+
+	if Avatars.is_paid(avatar_id) and not owned.has(Avatars.owned_id(avatar_id)):
+		avatar_id = base_id
+
 	return {
 		"id": str(item["id"]),
 		"name": str(item["name"]).substr(0, MAX_NAME_LENGTH),
-		"avatar_id": str(item.get("avatar_id", "mage")),
+		"avatar_id": avatar_id,
+		"base_avatar_id": base_id,
 		"created_at": int(item.get("created_at", 0)),
 		"stars": int(item.get("stars", 0)),
 		"progress": progress,
-		"owned": _strings(item.get("owned", [])),
+		"owned": owned,
 		"equipped": _strings(item.get("equipped", [])),
 	}
 

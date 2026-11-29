@@ -1,8 +1,9 @@
 extends RefCounted
-## Catalogue de la boutique et règles d'achat : pièces d'origine des personnages KayKit (onglets Tête et Dos)
-## et objets tenus en main (onglet Main, voir weapons.gd).
+## Catalogue de la boutique et règles d'achat : pièces d'origine des personnages KayKit (onglets Tête et Dos),
+## objets tenus en main (onglet Main, voir weapons.gd) et personnages pirates à acheter (onglet Pirates).
 ## Les pièces sont repérées dans le modèle du personnage : seules celles qui existent sont proposées.
 ## Prix : voir docs/boutique.md. La visière du casque est vendue avec le casque.
+## Un pirate s'achète complet (aucun accessoire en plus). L'acheter ne le met pas : le joueur l'équipe ensuite.
 
 const Avatars = preload("res://scripts/data/avatars.gd")
 const Outfit = preload("res://scripts/logic/avatar_outfit.gd")
@@ -98,11 +99,39 @@ static func items_for(avatar_id: String) -> Array:
 	return items
 
 
+## Les personnages pirates en vente : {id, avatar_id, piece, label, slot, price, nodes}.
+## `slot` vaut "avatar" ; `id` est celui noté dans « owned » (voir Avatars.owned_id).
+static func avatar_items() -> Array:
+	var items: Array = []
+
+	for avatar in Avatars.PAID:
+		if not ResourceLoader.exists(String(avatar["model"])):
+			continue
+
+		var own_id: String = Avatars.owned_id(String(avatar["id"]))
+
+		items.append({
+			"id": own_id,
+			"avatar_id": avatar["id"],
+			"piece": "Avatar",
+			"label": avatar["label"],
+			"slot": "avatar",
+			"price": avatar["price"],
+			"nodes": [own_id],
+		})
+
+	return items
+
+
 static func is_owned(profile: Dictionary, item: Dictionary) -> bool:
 	return (profile.get("owned", []) as Array).has(String(item["id"]))
 
 
+## Un pirate est équipé quand c'est le personnage joué ; une pièce, quand elle est dans la liste portée.
 static func is_equipped(profile: Dictionary, item: Dictionary) -> bool:
+	if String(item["slot"]) == "avatar":
+		return String(profile.get("avatar_id", "")) == String(item["avatar_id"])
+
 	return (profile.get("equipped", []) as Array).has(String(item["id"]))
 
 

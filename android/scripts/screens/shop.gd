@@ -1,6 +1,7 @@
 extends Control
-## Boutique (étape 1) : onglets Tête et Dos avec les pièces d'origine du personnage du joueur.
-## L'onglet Main arrive à l'étape 2. On peut essayer un objet sur le personnage avant de l'acheter.
+## Boutique : onglets Tête, Dos et Main (pièces et objets du personnage du joueur) et Pirates (personnages
+## à acheter, complets). On peut essayer un objet ou un pirate sur l'aperçu avant de l'acheter.
+## Acheter un pirate ne le met pas : il faut ensuite l'équiper, et on peut retrouver son personnage d'origine.
 
 signal closed
 
@@ -10,11 +11,13 @@ const ShopPreview = preload("res://scripts/ui/shop_preview.gd")
 const ItemThumb = preload("res://scripts/ui/item_thumb.gd")
 const Shop = preload("res://scripts/logic/shop.gd")
 const Outfit = preload("res://scripts/logic/avatar_outfit.gd")
+const Avatars = preload("res://scripts/data/avatars.gd")
 
 const TABS := [
 	{"slot": "head", "label": "Tête"},
 	{"slot": "back", "label": "Dos"},
 	{"slot": "hand", "label": "Main"},
+	{"slot": "avatar", "label": "Pirates"},
 ]
 
 const PILL_COLOR := Color(1.0, 0.96, 0.86)
@@ -97,7 +100,9 @@ func _ready() -> void:
 		closed.emit()
 		return
 
-	_items = Shop.items_for(profile["avatar_id"])
+	# Pièces et objets : ceux du personnage d'origine du joueur (les pirates n'en ont pas besoin).
+	var base_id := String(profile.get("base_avatar_id", profile["avatar_id"]))
+	_items = Shop.items_for(base_id) + Shop.avatar_items()
 
 	var sky := ShopSky.new()
 	add_child(sky)
@@ -265,20 +270,36 @@ func _select_tab(slot: String) -> void:
 	_update_preview()
 
 
+func _make_message(text: String) -> Label:
+	var message := Ui.label(text, 28, Ui.DARK_TEXT)
+	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	message.custom_minimum_size = Vector2(460, 80)
+	return message
+
+
 func _refresh_grid() -> void:
 	for child in _grid.get_children():
 		_grid.remove_child(child)
 		child.queue_free()
 
 	var profile := Profiles.get_profile(profile_id)
+
+	# Un pirate a déjà sa tenue complète : pas d'accessoires à choisir tant qu'il est équipé.
+	if _tab != "avatar" and Avatars.is_paid(String(profile["avatar_id"])):
+		_grid.add_child(_make_message("Les pirates ont déjà leur tenue complète. Reprends ton personnage pour changer d’accessoires."))
+		return
+
 	var shown := _items.filter(func(item: Dictionary) -> bool: return String(item["slot"]).begins_with(_tab))
 
 	if shown.is_empty():
-		var text := "Les armes et les boucliers arrivent bientôt !" if _tab == "hand" else "Rien à acheter ici pour ce personnage."
-		var message := Ui.label(text, 28, Ui.DARK_TEXT)
-		message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		message.custom_minimum_size = Vector2(460, 80)
-		_grid.add_child(message)
+		var text := "Rien à acheter ici pour ce personnage."
+
+		if _tab == "hand":
+			text = "Les armes et les boucliers arrivent bientôt !"
+		elif _tab == "avatar":
+			text = "Les pirates arrivent bientôt !"
+
+		_grid.add_child(_make_message(text))
 		return
 
 	for item in shown:
@@ -353,12 +374,18 @@ func _try_on(item: Dictionary) -> void:
 	_update_preview()
 
 
-## Montre sur le personnage les pièces portées, avec l'objet à l'essai à la place de celui du même emplacement.
+## Montre le personnage avec les pièces portées, et l'objet à l'essai à la place de celui du même emplacement.
+## Un pirate à l'essai remplace le personnage entier.
 func _update_preview() -> void:
-	var nodes: Array = Profiles.get_worn(profile_id).duplicate()
 	var profile := Profiles.get_profile(profile_id)
+	var avatar_id: String = String(profile["avatar_id"])
+	var nodes: Array = Profiles.get_worn(profile_id).duplicate()
+	var trying_avatar := not _trying.is_empty() and String(_trying["slot"]) == "avatar"
 
-	if not _trying.is_empty():
+	if trying_avatar:
+		avatar_id = String(_trying["avatar_id"])
+		nodes = []
+	elif not _trying.is_empty():
 		for other in _items:
 			if other["slot"] == _trying["slot"]:
 				for node_name in other["nodes"]:
@@ -366,6 +393,7 @@ func _update_preview() -> void:
 
 		nodes.append_array(_trying["nodes"])
 
+	(_preview as Object).call("change_avatar", avatar_id)
 	(_preview as Object).call("show_pieces", nodes)
 
 	if not _trying.is_empty() and not Shop.is_owned(profile, _trying):
@@ -376,20 +404,36 @@ func _update_preview() -> void:
 
 func _on_action(item: Dictionary) -> void:
 	var profile := Profiles.get_profile(profile_id)
+	var is_avatar := String(item["slot"]) == "avatar"
 
 	if Shop.is_owned(profile, item):
-		Profiles.set_equipped(profile_id, Shop.after_toggle(profile, _items, item))
+		if is_avatar:
+			_toggle_avatar(profile, item)
+		else:
+			Profiles.set_equipped(profile_id, Shop.after_toggle(profile, _items, item))
 	else:
 		if not Profiles.buy_item(profile_id, item["id"], item["price"]):
 			var missing := int(item["price"]) - int(profile["stars"])
 			_show_toast("Il te manque %d étoiles" % maxi(missing, 1))
 			return
 
-		Profiles.set_equipped(profile_id, Shop.after_toggle(profile, _items, item))
+		# Une pièce achetée est mise tout de suite ; un pirate acheté attend qu'on l'équipe.
+		if not is_avatar:
+			Profiles.set_equipped(profile_id, Shop.after_toggle(profile, _items, item))
+
 		_show_toast("Bravo, c’est à toi !")
 
 	_trying = {}
 	_refresh_all()
+
+
+## Équipe le pirate, ou retire-le pour retrouver le personnage choisi à la création.
+func _toggle_avatar(profile: Dictionary, item: Dictionary) -> void:
+	if Shop.is_equipped(profile, item):
+		var base_id := String(profile.get("base_avatar_id", Avatars.LIST[0]["id"]))
+		Profiles.set_avatar(profile_id, base_id)
+	else:
+		Profiles.set_avatar(profile_id, String(item["avatar_id"]))
 
 
 func _refresh_all() -> void:

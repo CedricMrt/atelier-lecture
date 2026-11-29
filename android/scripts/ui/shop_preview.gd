@@ -1,6 +1,7 @@
 extends Control
 ## Aperçu 3D du personnage sur un petit socle, qu'on fait tourner du doigt.
 ## show_pieces() choisit les accessoires visibles et les objets tenus en main (portés, ou à l'essai).
+## change_avatar() remplace le personnage (pour essayer un pirate avant de l'acheter).
 
 const Avatars = preload("res://scripts/data/avatars.gd")
 const Outfit = preload("res://scripts/logic/avatar_outfit.gd")
@@ -26,6 +27,30 @@ func _ready() -> void:
 
 func show_pieces(names: Array) -> void:
 	shown = names
+	_apply_pieces()
+
+
+## Remplace le personnage montré (sans effet s'il est déjà celui-là).
+func change_avatar(id: String) -> void:
+	if id == avatar_id and _model != null:
+		return
+
+	avatar_id = id
+
+	if _pivot == null:
+		return
+
+	if _model != null:
+		_pivot.remove_child(_model)
+		_model.queue_free()
+		_model = null
+
+	_model = _make_model(String(Avatars.get_avatar(avatar_id).get("model", "")))
+
+	if _model != null:
+		_pivot.add_child(_model)
+		_play_idle(_model)
+
 	_apply_pieces()
 
 
@@ -55,6 +80,23 @@ func _apply_pieces() -> void:
 
 	if not skeletons.is_empty():
 		Outfit.attach_list(skeletons[0] as Skeleton3D, weapon_ids)
+
+
+## Les pirates ont leur animation « Idle » dans le modèle : on la joue en boucle dans l'aperçu.
+func _play_idle(root: Node) -> void:
+	if String(Avatars.get_avatar(avatar_id).get("rig", "")) != "pirate":
+		return
+
+	var players := root.find_children("*", "AnimationPlayer", true, false)
+
+	if players.is_empty():
+		return
+
+	var player := players[0] as AnimationPlayer
+
+	if player.has_animation("Idle"):
+		player.get_animation("Idle").loop_mode = Animation.LOOP_LINEAR
+		player.play("Idle")
 
 
 func _build() -> void:
@@ -97,6 +139,7 @@ func _build() -> void:
 
 	if _model != null:
 		_pivot.add_child(_model)
+		_play_idle(_model)
 
 	var camera := Camera3D.new()
 	camera.fov = 28.0

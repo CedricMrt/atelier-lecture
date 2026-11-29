@@ -1,6 +1,6 @@
 extends SubViewportContainer
 ## Petite vignette 3D d'un objet de la boutique : la pièce seule prise sur le modèle du personnage,
-## ou l'arme / le bouclier seul (identifiant « weapon_xxx »).
+## l'arme / le bouclier seul (identifiant « weapon_xxx »), ou le personnage pirate entier (« avatar:xxx »).
 
 const Avatars = preload("res://scripts/data/avatars.gd")
 const Weapons = preload("res://scripts/data/weapons.gd")
@@ -27,6 +27,7 @@ func _build() -> void:
 		weapon = Weapons.get_weapon(String(nodes[0]))
 
 	var is_weapon := not weapon.is_empty()
+	var is_avatar := not nodes.is_empty() and String(nodes[0]).begins_with(Avatars.OWN_PREFIX)
 	var path: String = String(weapon["scene"]) if is_weapon else String(Avatars.get_avatar(avatar_id).get("model", ""))
 
 	if not ResourceLoader.exists(path):
@@ -69,8 +70,8 @@ func _build() -> void:
 	viewport.add_child(holder)
 	holder.add_child(inst)
 
-	# Pour une pièce du personnage, seule cette pièce reste visible.
-	if not is_weapon:
+	# Pour une pièce du personnage, seule cette pièce reste visible. Un pirate reste entier.
+	if not is_weapon and not is_avatar:
 		for mesh in inst.find_children("*", "MeshInstance3D", true, false):
 			mesh.visible = nodes.has(String(mesh.name))
 

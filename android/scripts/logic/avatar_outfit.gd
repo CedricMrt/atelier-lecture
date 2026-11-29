@@ -5,6 +5,8 @@ extends RefCounted
 ## (liste « equipped » de son profil, transmise par set_worn()).
 ## Les armes, boucliers et objets tenus en main (voir weapons.gd) sont fixés à l'os de la main
 ## du squelette du personnage du joueur.
+## Les personnages pirates (pièces nommées « Characters_… ») ne sont jamais concernés : ils s'achètent
+## complets, avec leur arme et leur perroquet.
 
 const Weapons = preload("res://scripts/data/weapons.gd")
 
@@ -32,6 +34,9 @@ static var model_path := ""
 
 
 static func is_accessory(node_name: String) -> bool:
+	if node_name.begins_with("Characters_"):
+		return false
+
 	for accessory in ACCESSORIES:
 		if node_name.ends_with("_" + accessory):
 			return true
