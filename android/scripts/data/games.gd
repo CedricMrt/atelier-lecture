@@ -30,7 +30,7 @@ const LIST := [
 		"title": "Mots mêlés",
 		"description": "Retrouve les mots cachés dans la grille.",
 		"color": Color(0.20, 0.62, 0.45),
-		"available": false,
+		"available": true,
 	},
 	{
 		"id": "castors",

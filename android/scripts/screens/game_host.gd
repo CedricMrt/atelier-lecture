@@ -10,6 +10,7 @@ const StarView = preload("res://scripts/ui/star_view.gd")
 const VolcanoGame = preload("res://scripts/games/volcano_game.gd")
 const DedansGame = preload("res://scripts/games/dedans_game.gd")
 const GhostGame = preload("res://scripts/games/ghost_game.gd")
+const WordSearchGame = preload("res://scripts/games/wordsearch_game.gd")
 
 ## Variable de chaque jeu qui contient le score affiché pendant la partie (l'étoile en haut à droite).
 ## C'est ce score qui s'ajoute au total d'étoiles du joueur.
@@ -17,6 +18,7 @@ const SCORE_PROPERTY := {
 	"volcan": "_points",
 	"dedans": "_points",
 	"fantomes": "_points",
+	"mots-meles": "_points",
 }
 
 var profile_id: String = ""
@@ -59,7 +61,7 @@ func _begin() -> void:
 
 func _start_game() -> void:
 	var profile := Profiles.get_profile(profile_id)
-	var known: bool = game_id == "volcan" or game_id == "dedans" or game_id == "fantomes"
+	var known: bool = SCORE_PROPERTY.has(game_id)
 
 	if profile.is_empty() or not known:
 		_exit()
@@ -73,6 +75,9 @@ func _start_game() -> void:
 	elif game_id == "fantomes":
 		_game = GhostGame.new()
 		_game.setup(level, 8, profile["avatar_id"])
+	elif game_id == "mots-meles":
+		_game = WordSearchGame.new()
+		_game.setup(level, 3, profile["avatar_id"])
 	else:
 		_game = VolcanoGame.new()
 		_game.setup(level, 5, profile["avatar_id"])
