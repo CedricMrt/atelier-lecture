@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8tk8txrr8eki"
-path="res://.godot/imported/mot_mele.png-d3b6ba9ef48a378fee3a2722966152e0.ctex"
+path="res://.godot/imported/mots-meles.png-12cc7d533e3c9e320fd27b1c32b1e3aa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/captures/mot_mele.png"
-dest_files=["res://.godot/imported/mot_mele.png-d3b6ba9ef48a378fee3a2722966152e0.ctex"]
+source_file="res://assets/images/captures/mots-meles.png"
+dest_files=["res://.godot/imported/mots-meles.png-12cc7d533e3c9e320fd27b1c32b1e3aa.ctex"]
 
 [params]
 

@@ -11,7 +11,7 @@ const Weapons = preload("res://scripts/data/weapons.gd")
 
 ## Les prix de PIECES, de weapons.gd et de avatars.gd sont des prix de base : la boutique les multiplie par
 ## PRICE_FACTOR, arrondis à 50 étoiles (voir price_of). Pour changer tous les prix d'un coup, modifier ce facteur.
-const PRICE_FACTOR := 2.5
+const PRICE_FACTOR := 3
 
 const PIECES := {
 	"Cape": {"slot": "back", "label": "Cape", "price": 200},
