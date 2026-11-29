@@ -794,9 +794,9 @@ func _start_grid() -> void:
 		_used_words.append(item["word"])
 		_found.append(false)
 
-	var size: int = _data["size"]
+	var grid_size: int = _data["size"]
 	var inner := BOARD_RECT.size - Vector2(BOARD_MARGIN, BOARD_MARGIN) * 2.0
-	var cell := floorf(minf(inner.x, inner.y) / float(size))
+	var cell := floorf(minf(inner.x, inner.y) / float(grid_size))
 	_board.setup(_data["rows"], cell)
 	_board.position = BOARD_RECT.position + (BOARD_RECT.size - _board.size) / 2.0
 
