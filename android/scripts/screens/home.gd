@@ -336,7 +336,7 @@ func _capture_for(game_id: String) -> Texture2D:
 	return null
 
 
-func _make_game_tile(_profile: Dictionary, game: Dictionary) -> Button:
+func _make_game_tile(profile: Dictionary, game: Dictionary) -> Button:
 	var available: bool = game["available"]
 	var color: Color = game["color"]
 	var tile_color := color
@@ -399,6 +399,11 @@ func _make_game_tile(_profile: Dictionary, game: Dictionary) -> Button:
 	title.add_theme_color_override("font_outline_color", Color(0.04, 0.04, 0.10, 0.95))
 	title.add_theme_constant_override("outline_size", 10)
 	box.add_child(title)
+	if available:
+		var level_label := Ui.label("Niveau %d" % Profiles.get_level(profile, game["id"]), 26, Color(1, 1, 1, 0.92))
+		level_label.add_theme_color_override("font_outline_color", Color(0.04, 0.04, 0.10, 0.95))
+		level_label.add_theme_constant_override("outline_size", 8)
+		box.add_child(level_label)
 
 	var bottom_pad := Control.new()
 	bottom_pad.custom_minimum_size = Vector2(0, 12)

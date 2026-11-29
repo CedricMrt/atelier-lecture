@@ -240,7 +240,7 @@ func _sanitize(item: Dictionary) -> Dictionary:
 		"progress": progress,
 		"owned": owned,
 		"equipped": _strings(item.get("equipped", [])),
-		"shop-seen": bool(item.get("shop_seen", false)),
+		"shop_seen": bool(item.get("shop_seen", false)),
 	}
 
 
