@@ -47,7 +47,15 @@ const CHEST_YAW := -0.4
 # Phrases dites. Les enregistrements MP3 doivent porter exactement ces textes (voir logic/voice_files.gd).
 const VOICE_INTRO := "Trouve le mot dans la grille."
 const VOICE_DRAG := "Glisse ton doigt de la première à la dernière lettre."
-const VOICE_PRAISE := "Bravo ! Tu as trouvé !"
+const PRAISE_LINES := [
+	"Bravo ! Tu as trouvé !",
+	"Super, tu l'as trouvé !",
+	"Bien joué !",
+	"Excellent !",
+	"Génial, c'est ça !",
+	"Oui, c'est le bon mot !",
+	"Formidable !",
+]
 const VOICE_RETRY := "Écoute encore, puis essaie une autre réponse."
 const VOICE_TREASURE := "Tu as trouvé le trésor !"
 const VOICE_PAUSE := 0.7
@@ -80,6 +88,7 @@ var _errors := 0
 var _errors_here := 0
 var _total_found := 0
 var _combo := 0
+var _last_praise := ""
 var _points := 0  # les étoiles gagnées : 5 par mot trouvé x le combo
 var _locked := true
 var _alive := true
@@ -889,7 +898,22 @@ func _on_wrong(path: Array) -> void:
 	_board.enabled = true
 	_locked = false
 
+## Une félicitation au hasard, jamais la même deux fois de suite. Seules les phrases déjà enregistrées
+## sont proposées (sinon la synthèse vocale parlerait avec une autre voix) ; à défaut, la première.
+func _praise() -> String:
+	var choices: Array = []
 
+	for line in PRAISE_LINES:
+		if line != _last_praise and Speech.has_recording(line):
+			choices.append(line)
+
+	if choices.is_empty():
+		_last_praise = PRAISE_LINES[0]
+	else:
+		_last_praise = choices[_rng.randi_range(0, choices.size() - 1)]
+
+	return _last_praise
+	
 func _on_found(index: int) -> void:
 	_locked = true
 	_board.enabled = false
@@ -912,7 +936,7 @@ func _on_found(index: int) -> void:
 	_refresh_progress()
 	_message.text = "Bravo !"
 
-	await Speech.speak(VOICE_PRAISE)
+	await Speech.speak(_praise())
 
 	if not _alive:
 		return
