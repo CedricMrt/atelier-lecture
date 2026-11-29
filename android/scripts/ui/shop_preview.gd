@@ -65,9 +65,10 @@ func _apply_pieces() -> void:
 		return
 
 	var weapon_ids: Array = []
+	var is_pirate := String(Avatars.get_avatar(avatar_id).get("rig", "")) == "pirate"
 
 	for entry in shown:
-		if Weapons.is_weapon_id(String(entry)):
+		if not is_pirate and Weapons.is_weapon_id(String(entry)):
 			weapon_ids.append(String(entry))
 
 	for mesh in _model.find_children("*", "MeshInstance3D", true, false):

@@ -99,7 +99,9 @@ func _ready() -> void:
 	if profile.is_empty():
 		closed.emit()
 		return
-
+	
+	Profiles.mark_shop_seen(profile_id)
+	
 	# Pièces et objets : ceux du personnage d'origine du joueur (les pirates n'en ont pas besoin).
 	var base_id := String(profile.get("base_avatar_id", profile["avatar_id"]))
 	_items = Shop.items_for(base_id) + Shop.avatar_items()

@@ -242,11 +242,11 @@ func _make_top_bar(profile: Dictionary) -> HBoxContainer:
 	stars.add_child(Ui.label(str(profile["stars"]), 32, Ui.DARK_TEXT))
 	top.add_child(_make_pill(stars))
 
-	top.add_child(_make_shop_button())
+	top.add_child(_make_shop_button(not bool(profile.get("shop_seen", false))))
 	return top
 
 
-func _make_shop_button() -> Button:
+func _make_shop_button(show_badge: bool) -> Button:
 	var button := Ui.button("", 28, SHOP_COLOR)
 	button.custom_minimum_size = Vector2(230, 72)
 
@@ -278,6 +278,7 @@ func _make_shop_button() -> Button:
 
 	Ui.ignore_mouse(row)
 	Ui.ignore_mouse(badge)
+	badge.visible = show_badge
 	button.pressed.connect(_on_shop_pressed)
 	return button
 

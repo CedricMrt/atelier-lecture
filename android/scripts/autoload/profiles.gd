@@ -51,6 +51,7 @@ func create_profile(player_name: String, avatar_id: String) -> Dictionary:
 		"progress": {},
 		"owned": [],
 		"equipped": [],
+		"shop-seen": false,
 	}
 
 	profiles.append(profile)
@@ -146,6 +147,15 @@ func get_worn(profile_id: String) -> Array:
 
 	return profile.get("equipped", [])
 
+## Le joueur est entré dans la boutique : l'étiquette « Nouveau » ne s'affiche plus pour lui.
+func mark_shop_seen(profile_id: String) -> void:
+	var profile := get_profile(profile_id)
+
+	if profile.is_empty() or bool(profile.get("shop_seen", false)):
+		return
+
+	profile["shop_seen"] = true
+	_commit()
 
 # ---------- Sauvegarde ----------
 
@@ -230,6 +240,7 @@ func _sanitize(item: Dictionary) -> Dictionary:
 		"progress": progress,
 		"owned": owned,
 		"equipped": _strings(item.get("equipped", [])),
+		"shop-seen": bool(item.get("shop_seen", false)),
 	}
 
 
