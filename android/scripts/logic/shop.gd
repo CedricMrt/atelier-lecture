@@ -9,6 +9,10 @@ const Avatars = preload("res://scripts/data/avatars.gd")
 const Outfit = preload("res://scripts/logic/avatar_outfit.gd")
 const Weapons = preload("res://scripts/data/weapons.gd")
 
+## Les prix de PIECES, de weapons.gd et de avatars.gd sont des prix de base : la boutique les multiplie par
+## PRICE_FACTOR, arrondis à 50 étoiles (voir price_of). Pour changer tous les prix d'un coup, modifier ce facteur.
+const PRICE_FACTOR := 2.5
+
 const PIECES := {
 	"Cape": {"slot": "back", "label": "Cape", "price": 200},
 	"Cloak": {"slot": "back", "label": "Manteau", "price": 200},
@@ -20,6 +24,11 @@ const PIECES := {
 	"Hood": {"slot": "head", "label": "Capuche", "price": 250},
 	"Mask": {"slot": "head", "label": "Masque", "price": 200},
 }
+
+
+## Prix affiché d'après un prix de base : multiplié par PRICE_FACTOR, arrondi à 50 étoiles (375 devient 400).
+static func price_of(base: int) -> int:
+	return int(round(float(base) * PRICE_FACTOR / 50.0)) * 50
 
 
 ## Type de pièce d'après le nom du nœud (« Knight_Cape » → « Cape »), ou "" si inconnu.
@@ -73,7 +82,7 @@ static func items_for(avatar_id: String) -> Array:
 			"piece": piece,
 			"label": info["label"],
 			"slot": info["slot"],
-			"price": price,
+			"price": price_of(price),
 			"nodes": parts,
 		})
 
@@ -92,7 +101,7 @@ static func items_for(avatar_id: String) -> Array:
 			"piece": "Weapon",
 			"label": weapon["label"],
 			"slot": "hand_" + String(weapon["hand"]),
-			"price": weapon["price"],
+			"price": price_of(int(weapon["price"])),
 			"nodes": [weapon_id],
 		})
 
@@ -116,7 +125,7 @@ static func avatar_items() -> Array:
 			"piece": "Avatar",
 			"label": avatar["label"],
 			"slot": "avatar",
-			"price": avatar["price"],
+			"price": price_of(int(avatar["price"])),
 			"nodes": [own_id],
 		})
 
