@@ -50,17 +50,17 @@ static func _test_avatars(t) -> void:
 	t.check(Avatars.owned_id("anne") == "avatar:anne", "avatars : Anne achetée est notée « avatar:anne »")
 
 
-## Si PRICE_FACTOR change dans shop.gd, mettre à jour les valeurs attendues ci-dessous.
+## Si PRICE_FACTOR change dans shop.gd, mettre à jour les valeurs attendues ci-dessous (ici : x 3).
 static func _test_prices(t) -> void:
-	var expected := {100: 250, 150: 400, 200: 500, 250: 650, 300: 750, 350: 900, 400: 1000, 600: 1500, 800: 2000}
+	var expected := {100: 300, 150: 450, 200: 600, 250: 750, 300: 900, 350: 1050, 400: 1200, 600: 1800, 800: 2400}
 	var all_ok := true
 
 	for base in expected:
 		all_ok = all_ok and Shop.price_of(int(base)) == expected[base]
 
-	t.check(all_ok, "prix : prix de base x 2,5, arrondis à 50 étoiles")
+	t.check(all_ok, "prix : prix de base x 3, arrondis à 50 étoiles")
 	t.check(Shop.price_of(0) == 0, "prix : 0 reste 0")
-	t.check(Shop.price_of(150) == 400 and Shop.price_of(250) == 650 and Shop.price_of(350) == 900, "prix : les demi-valeurs (375, 625, 875) sont arrondies vers le haut")
+	t.check(Shop.price_of(25) == 100 and Shop.price_of(75) == 250 and Shop.price_of(125) == 400, "prix : les demi-valeurs (75, 225, 375) sont arrondies vers le haut")
 
 	var pirates_ok := true
 	var by_avatar := {}
@@ -72,8 +72,8 @@ static func _test_prices(t) -> void:
 		pirates_ok = pirates_ok and String(item["id"]) == Avatars.owned_id(String(item["avatar_id"]))
 		by_avatar[item["avatar_id"]] = item["price"]
 
-	t.check(pirates_ok, "prix : chaque pirate vendu a son prix de base x 2,5, son emplacement « avatar » et son identifiant « avatar:… »")
-	t.check(by_avatar.get("anne", 1500) == 1500 and by_avatar.get("barbarossa", 2000) == 2000, "prix : Anne 1500 étoiles, Barbarossa 2000")
+	t.check(pirates_ok, "prix : chaque pirate vendu a son prix de base x 3, son emplacement « avatar » et son identifiant « avatar:… »")
+	t.check(by_avatar.get("anne", 1800) == 1800 and by_avatar.get("barbarossa", 2400) == 2400, "prix : Anne 1800 étoiles, Barbarossa 2400")
 
 
 static func _test_outfit(t) -> void:
