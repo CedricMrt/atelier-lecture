@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dfai4wo0etr35"
-path="res://.godot/imported/Mini_Dune_Buggy.glb-2059bb96c1768bcbd0fba448a86abb78.scn"
+path="res://.godot/imported/Mini_Dune_Buggy.glb-367cc4c96179b0099ffdd80dcea0bd84.scn"
 
 [deps]
 
-source_file="res://assets/Mini_Dune_Buggy.glb"
-dest_files=["res://.godot/imported/Mini_Dune_Buggy.glb-2059bb96c1768bcbd0fba448a86abb78.scn"]
+source_file="res://assets/buggy/Mini_Dune_Buggy.glb"
+dest_files=["res://.godot/imported/Mini_Dune_Buggy.glb-367cc4c96179b0099ffdd80dcea0bd84.scn"]
 
 [params]
 

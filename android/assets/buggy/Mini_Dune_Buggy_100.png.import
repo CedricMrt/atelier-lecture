@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmqlhaig7qxit"
-path="res://.godot/imported/Mini_Dune_Buggy_100.png-9f8ab828631129f8a8da0301dfdec56c.ctex"
+path="res://.godot/imported/Mini_Dune_Buggy_100.png-e2e64369037d11b36c532806d243b54e.ctex"
 metadata={
 "vram_texture": false
 }
@@ -13,8 +13,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/Mini_Dune_Buggy_100.png"
-dest_files=["res://.godot/imported/Mini_Dune_Buggy_100.png-9f8ab828631129f8a8da0301dfdec56c.ctex"]
+source_file="res://assets/buggy/Mini_Dune_Buggy_100.png"
+dest_files=["res://.godot/imported/Mini_Dune_Buggy_100.png-e2e64369037d11b36c532806d243b54e.ctex"]
 
 [params]
 
