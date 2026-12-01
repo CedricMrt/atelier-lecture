@@ -11,6 +11,7 @@ const ScoreRules = preload("res://scripts/logic/score_rules.gd")
 const GhostLogic = preload("res://scripts/logic/ghost_logic.gd")
 const BoutiqueTests = preload("res://tests/boutique_tests.gd")
 const WordsearchTests = preload("res://tests/wordsearch_tests.gd")
+const BridgeTests = preload("res://tests/bridge_tests.gd")
 
 var failures := 0
 
@@ -33,6 +34,7 @@ func _init() -> void:
 	test_ghost_rounds()
 	BoutiqueTests.run(self)
 	WordsearchTests.run(self)
+	BridgeTests.run(self)
 
 	print("")
 	print("%d échec(s)" % failures)
