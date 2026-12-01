@@ -37,7 +37,7 @@ const LIST := [
 		"title": "Pont des castors",
 		"description": "Complète le mot avec le bon groupe de lettres.",
 		"color": Color(0.62, 0.42, 0.22),
-		"available": false,
+		"available": true,
 	},
 	{
 		"id": "rythme",
