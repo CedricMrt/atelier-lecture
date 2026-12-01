@@ -13,6 +13,8 @@ const StarView = preload("res://scripts/ui/star_view.gd")
 const Logic = preload("res://scripts/logic/bridge_logic.gd")
 const Score = preload("res://scripts/logic/score_rules.gd")
 const Volcano = preload("res://scripts/logic/volcano_logic.gd")
+const Avatars = preload("res://scripts/data/avatars.gd")
+const Outfit = preload("res://scripts/logic/avatar_outfit.gd")
 
 # Scène 2D de 1280 x 720, mise à l'échelle de l'écran. La caméra 3D du buggy est orthogonale : 1 unité = 100 pixels.
 const W := 1280.0
@@ -33,6 +35,21 @@ const START_X := -8.2
 const PARK_X := -4.7
 const EXIT_X := 8.2
 const CAMERA_SIZE := 7.2
+
+## Avatar assis dans le buggy : taille et place du siège (repère du buggy : x côté, y hauteur, z avant/arrière).
+## y plus petit = plus enfoncé dans le siège ; z : essayer entre -0.3 et 0.3 ; AVATAR_YAW = PI retourne l'avatar.
+const HERO_MODEL := "res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Mage.glb"
+const RIG_ANIMS := "res://assets/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/"
+const RIG_ANIMATION_FILES := [
+	RIG_ANIMS + "Rig_Medium_General.glb",
+	RIG_ANIMS + "Rig_Medium_MovementBasic.glb",
+	RIG_ANIMS + "Rig_Medium_Simulation.glb",
+]
+const ANIM_IDLE := ["idle_a", "idle"]
+const ANIM_CHEER := ["cheer", "wave"]
+const AVATAR_HEIGHT := 1.3
+const AVATAR_POS := Vector3(0.0, 0.3, -0.1)
+const AVATAR_YAW := 0.0
 
 # Phrases dites. Les enregistrements MP3 doivent porter exactement ces textes (voir logic/voice_files.gd).
 const VOICE_INTRO := "Choisis le groupe de lettres qui manque pour compléter le mot."
@@ -84,6 +101,7 @@ const PALETTES := [
 
 var level: int = 1
 var rounds_count: int = 6
+var avatar_id: String = "mage"
 
 var _rng := RandomNumberGenerator.new()
 var _config: Dictionary = {}
@@ -117,6 +135,7 @@ var _last_x := START_X
 var _loading_buggy := false
 var _wheels: Array = []
 var _wheel_radius := 0.3
+var _avatar_player: AnimationPlayer
 
 var _counter: Label
 var _speaker: Button
@@ -207,6 +226,7 @@ class River extends Control:
 	var _push_left := 0.0
 	var _push_right := 0.0
 	var _pop := 0.0
+	var buggy_x_px := -2000.0
 
 	func _init() -> void:
 		size = Vector2(W, H)
@@ -482,6 +502,7 @@ class River extends Control:
 		_draw_trees()
 		_draw_beavers()
 		_draw_bridge()
+		_draw_buggy_shadow()
 
 		for item in logs:
 			_draw_log(item)
@@ -645,7 +666,13 @@ class River extends Control:
 
 		for k in right_text.length():
 			_tile(Rect2(x0 + float(left_text.length() + 2 + k) * cell + 3.0, top, cell - 6.0, cell), right_text.substr(k, 1), false)
-
+	
+	func _draw_buggy_shadow() -> void:
+		draw_set_transform(Vector2(buggy_x_px, BRIDGE_Y - 26.0), 0.0, Vector2(1.0, 0.16))
+		draw_circle(Vector2.ZERO, 140.0, Color(0.0, 0.0, 0.0, 0.22))
+		draw_circle(Vector2.ZERO, 100.0, Color(0.0, 0.0, 0.0, 0.28))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		
 	func _draw_log(item: Dictionary) -> void:
 		var pos: Vector2 = item["pos"]
 		var s: float = item["scale"]
@@ -709,9 +736,10 @@ class River extends Control:
 				draw_circle(pos, float(p["size"]) * (0.4 + 0.6 * k), Color(0.88, 0.96, 1.0, 0.9 * k))
 
 
-func setup(p_level: int, p_rounds: int, _p_avatar_id: String = "") -> void:
+func setup(p_level: int, p_rounds: int, p_avatar_id: String = "") -> void:
 	level = p_level
 	rounds_count = p_rounds
+	avatar_id = p_avatar_id
 
 
 func _ready() -> void:
@@ -899,6 +927,141 @@ func _world_aabb(node: Node, acc: Array) -> void:
 	for child in node.get_children():
 		_world_aabb(child, acc)
 
+## Taille voulue en hauteur ; pieds à y = 0, centré. Renvoie un conteneur (ou null si le modèle est introuvable).
+func _load_by_height(path: String, height: float) -> Node3D:
+	if not ResourceLoader.exists(path):
+		push_warning("Modèle introuvable ou non importé : " + path)
+		return null
+
+	var res := load(path)
+
+	if not (res is PackedScene):
+		return null
+
+	var inst: Node = res.instantiate()
+
+	if not (inst is Node3D):
+		inst.queue_free()
+		return null
+
+	var acc: Array = []
+	_accumulate_aabb(inst, Transform3D.IDENTITY, acc)
+
+	if acc.is_empty():
+		inst.queue_free()
+		return null
+
+	var box: AABB = acc[0]
+
+	if box.size.y <= 0.0001:
+		inst.queue_free()
+		return null
+
+	var s := height / box.size.y
+	var model := inst as Node3D
+	model.scale = Vector3.ONE * s
+	model.position = Vector3(
+		-(box.position.x + box.size.x / 2.0) * s,
+		-box.position.y * s,
+		-(box.position.z + box.size.z / 2.0) * s,
+	)
+
+	var holder := Node3D.new()
+	holder.add_child(model)
+	return holder
+
+
+func _find_player(node: Node) -> AnimationPlayer:
+	if node is AnimationPlayer:
+		return node
+
+	for child in node.get_children():
+		var found := _find_player(child)
+
+		if found != null:
+			return found
+
+	return null
+
+
+## Copie les animations du pack KayKit_Character_Animations (Rig_Medium) dans le personnage.
+func _load_rig_animations(root: Node3D) -> void:
+	if root.find_child("Skeleton3D", true, false) == null:
+		push_warning("Pas de squelette dans l'avatar : animations ignorées.")
+		return
+
+	var target := _find_player(root)
+
+	if target == null:
+		target = AnimationPlayer.new()
+		target.name = "RigAnimations"
+		root.add_child(target)
+
+	var library: AnimationLibrary
+
+	if target.has_animation_library(&""):
+		library = target.get_animation_library(&"")
+	else:
+		library = AnimationLibrary.new()
+		target.add_animation_library(&"", library)
+
+	for path in RIG_ANIMATION_FILES:
+		if not ResourceLoader.exists(path):
+			push_warning("Fichier d'animations introuvable ou non importé : " + path)
+			continue
+
+		var scene := load(path)
+
+		if not (scene is PackedScene):
+			continue
+
+		var inst: Node = scene.instantiate()
+		var source := _find_player(inst)
+
+		if source != null:
+			for anim_name in source.get_animation_list():
+				if not library.has_animation(anim_name):
+					library.add_animation(anim_name, source.get_animation(anim_name))
+
+		inst.queue_free()
+
+
+## Joue la première animation de l'avatar dont le nom contient l'un des mots.
+func _play(keywords: Array, loop: bool) -> void:
+	if _avatar_player == null:
+		return
+
+	for keyword in keywords:
+		for anim_name in _avatar_player.get_animation_list():
+			if String(anim_name).to_lower().contains(keyword):
+				var animation := _avatar_player.get_animation(anim_name)
+				animation.loop_mode = Animation.LOOP_LINEAR if loop else Animation.LOOP_NONE
+				_avatar_player.play(anim_name, 0.1)
+				return
+
+
+## L'avatar du joueur est assis dans le buggy : il en est l'enfant, il roule avec lui.
+func _build_avatar(holder: Node3D) -> void:
+	var avatar: Dictionary = Avatars.get_avatar(avatar_id)
+	var path: String = avatar.get("model", HERO_MODEL)
+	var model := _load_by_height(path, AVATAR_HEIGHT)
+
+	if model == null and path != HERO_MODEL:
+		model = _load_by_height(HERO_MODEL, AVATAR_HEIGHT)
+
+	if model == null:
+		return
+
+	Outfit.apply(model)
+
+	if avatar.get("rig", "medium") == "medium" and model.get_child_count() > 0:
+		_load_rig_animations(model.get_child(0) as Node3D)
+
+	model.position = AVATAR_POS
+	model.rotation.y = AVATAR_YAW
+	holder.add_child(model)
+	_avatar_player = _find_player(model)
+	_play(ANIM_IDLE, true)
 
 func _build_buggy(scene: PackedScene) -> void:
 	var inst := scene.instantiate()
@@ -939,6 +1102,7 @@ func _build_buggy(scene: PackedScene) -> void:
 	_measure_wheel_radius()
 	holder.rotation.y = BUGGY_YAW
 	_measure_wheel_signs()
+	_build_avatar(holder)
 
 
 ## Chaque roue est placée dans un pivot à son centre, sinon elle tournerait autour du centre de la voiture.
@@ -1059,6 +1223,7 @@ func _build_fallback_buggy() -> void:
 	_world3d.add_child(holder)
 	_buggy = holder
 	_last_x = _buggy_x
+	_build_avatar(holder)
 
 
 ## Les roues tournent selon la distance parcourue ; le buggy tressaute un peu quand il roule.
@@ -1068,6 +1233,7 @@ func _update_buggy() -> void:
 
 	var dx := _buggy.position.x - _last_x
 	_last_x = _buggy.position.x
+	_river.buggy_x_px = W / 2.0 + _buggy.position.x * 100.0
 
 	for wheel in _wheels:
 		var angle := float(wheel["angle"]) + float(wheel["sign"]) * dx / _wheel_radius
@@ -1247,6 +1413,7 @@ func _start_round() -> void:
 	_resolving = false
 	_errors_here = 0
 	_river.enabled = false
+	_play(ANIM_IDLE, true)
 	_current = _rounds[_round_index]
 	_apply_palette(_round_index)
 	_river.set_word(String(_current["left"]), String(_current["right"]))
@@ -1360,6 +1527,7 @@ func _on_correct(id: int) -> void:
 	_river.hint_text = ""
 	_popup(_river.gap_rect().get_center() + Vector2(0.0, -50.0), gained)
 	_message.text = "Bravo !"
+	_play(ANIM_CHEER, false)
 
 	await Speech.speak(_praise())
 
