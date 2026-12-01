@@ -447,7 +447,9 @@ class River extends Control:
 
 	func _rr(rect: Rect2, radius: float) -> PackedVector2Array:
 		var points := PackedVector2Array()
-		var r := minf(radius, minf(rect.size.x, rect.size.y) / 2.0)
+		# Jamais tout à fait la moitié du plus petit côté : sinon les arcs se rejoignent en un même point,
+		# et la triangulation de draw_colored_polygon échoue de temps en temps (« Invalid polygon data »).
+		var r := clampf(minf(radius, minf(rect.size.x, rect.size.y) * 0.49), 0.0, 10000.0)
 		var corners := [
 			[rect.position + Vector2(r, r), PI],
 			[Vector2(rect.end.x - r, rect.position.y + r), PI * 1.5],
@@ -655,6 +657,9 @@ class River extends Control:
 		rect.position.y += sin(_time * 3.0 + phase) * 2.0
 		var radius := size_px.y * 0.5
 
+		if size_px.x < 6.0 or size_px.y < 6.0:
+			return
+
 		# Ombre et remous sur l'eau.
 		draw_set_transform(Vector2(pos.x, rect.end.y + 2.0), 0.0, Vector2(1.0, 0.28))
 		draw_circle(Vector2.ZERO, size_px.x * 0.52, Color(0.0, 0.1, 0.2, 0.22 * a))
@@ -664,7 +669,7 @@ class River extends Control:
 		# Le tronc.
 		draw_colored_polygon(_rr(rect.grow(2.0), radius + 2.0), Color(0.22, 0.12, 0.05, a))
 		draw_colored_polygon(_rr(rect, radius), Color(0.52, 0.32, 0.15, a))
-		draw_colored_polygon(_rr(Rect2(rect.position.x + 5.0, rect.position.y + size_px.y * 0.56, size_px.x - 10.0, size_px.y * 0.40), radius * 0.5), Color(0.38, 0.22, 0.10, a))
+		draw_colored_polygon(_rr(Rect2(rect.position.x + 5.0, rect.position.y + size_px.y * 0.56, maxf(size_px.x - 10.0, 2.0), size_px.y * 0.40), radius * 0.5), Color(0.38, 0.22, 0.10, a))
 		draw_line(Vector2(rect.position.x + radius, rect.position.y + size_px.y * 0.2), Vector2(rect.end.x - radius, rect.position.y + size_px.y * 0.2), Color(0.80, 0.58, 0.34, 0.7 * a), maxf(5.0 * s, 1.0))
 
 		# Les deux bouts coupés, avec leurs cernes.
@@ -736,9 +741,9 @@ func _ready() -> void:
 	_water.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var shader := Shader.new()
 	shader.code = WATER_SHADER
-	var material := ShaderMaterial.new()
-	material.shader = shader
-	_water.material = material
+	var water_material := ShaderMaterial.new()
+	water_material.shader = shader
+	_water.material = water_material
 	_world_stage.add_child(_water)
 
 	_river = River.new()
@@ -1213,9 +1218,9 @@ func _apply_palette(index: int) -> void:
 	_river.palette = palette
 	_river.queue_redraw()
 
-	var material := _water.material as ShaderMaterial
-	material.set_shader_parameter("top_color", palette["water_top"])
-	material.set_shader_parameter("bottom_color", palette["water_bottom"])
+	var water_material := _water.material as ShaderMaterial
+	water_material.set_shader_parameter("top_color", palette["water_top"])
+	water_material.set_shader_parameter("bottom_color", palette["water_bottom"])
 
 
 ## Une félicitation au hasard, jamais la même deux fois de suite. Seules les phrases déjà enregistrées sont
