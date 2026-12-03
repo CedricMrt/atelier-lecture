@@ -135,7 +135,8 @@ static func _test_waves(t) -> void:
 		var rounds := Logic.make_rounds(level, -1, rng)
 		var expected_size := int(Logic.config_for(level)["choices"])
 		var shape_ok := true
-		var lanes_seen := {}
+		var all_high := true
+		var slots_ok := true
 
 		for round_item in rounds:
 			for repeat in 5:
@@ -148,7 +149,7 @@ static func _test_waves(t) -> void:
 					var text := String(bubble["text"])
 					var lane := String(bubble["lane"])
 					texts[text] = true
-					lanes_seen[lane] = true
+					all_high = all_high and lane == "high"
 					if bool(bubble["correct"]):
 						correct_count += 1
 						shape_ok = shape_ok and text == String(round_item["word"])
@@ -157,7 +158,10 @@ static func _test_waves(t) -> void:
 
 				shape_ok = shape_ok and correct_count == 1 and texts.size() == expected_size
 
-		t.check(shape_ok and lanes_seen.has("low") and lanes_seen.has("high"), "rythme niveau %d : vagues valides sur les deux hauteurs (sol et saut)" % level)
+				for k in wave.size():
+					slots_ok = slots_ok and int(wave[k]["slot"]) == k
+
+		t.check(shape_ok and all_high and slots_ok, "rythme niveau %d : vagues valides, toutes les bulles en l'air sur des créneaux distincts" % level)
 
 
 static func _test_score_and_stars(t) -> void:

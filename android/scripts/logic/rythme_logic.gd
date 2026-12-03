@@ -239,8 +239,8 @@ static func _make_level_3_rounds(count: int, rng: RandomNumberGenerator) -> Arra
 
 
 ## Construit les bulles d'une vague pour la manche donnée :
-## - à 2 choix : une bulle « low » (sol) et une bulle « high » (saut) sur le même créneau (`slot = 0`) ;
-## - à 3 choix (niveau 3) : 3 bulles sur des créneaux successifs (`slot = 0, 1, 2`), alternant sol et saut.
+## Toutes les bulles sont en l'air (« high ») sur des créneaux successifs (`slot = 0, 1, (2)`) : on saute pour la bonne,
+## et on ne saute pas pour les autres. (Avant, une bulle au sol sous la bulle en l'air était attrapée à l'atterrissage.)
 static func build_wave(round_item: Dictionary, level: int, rng: RandomNumberGenerator = null) -> Array:
 	var needed: int = int(config_for(level)["choices"])
 	var target := String(round_item["word"])
@@ -258,27 +258,11 @@ static func build_wave(round_item: Dictionary, level: int, rng: RandomNumberGene
 	var mixed: Array = Volcano.shuffled(candidates, rng)
 	var wave: Array = []
 
-	if needed == 2:
-		var lanes := ["low", "high"]
-
-		for i in mixed.size():
-			wave.append({
-				"text": String(mixed[i]["text"]),
-				"correct": bool(mixed[i]["correct"]),
-				"lane": lanes[i],
-				"slot": 0,
-			})
-
-		return wave
-
-	var start_high := (rng.randi_range(0, 1) == 1) if rng != null else (randi_range(0, 1) == 1)
-
 	for i in mixed.size():
-		var lane := "high" if ((i % 2 == 0) == start_high) else "low"
 		wave.append({
 			"text": String(mixed[i]["text"]),
 			"correct": bool(mixed[i]["correct"]),
-			"lane": lane,
+			"lane": "high",
 			"slot": i,
 		})
 

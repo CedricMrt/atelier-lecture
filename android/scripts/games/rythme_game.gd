@@ -19,13 +19,14 @@ const H := 720.0
 ## Hauteur des pieds de l'avatar et des roues du buggy, en pixels (référence 1280 × 720).
 ## La bande de terre du décor course_decor.png occupe y = 580 à 660 : on pose tout au milieu.
 const ROAD_Y := 620.0
-const AVATAR_X := 210.0
-const BUGGY_X := 510.0
+const AVATAR_X := 180.0
+const BUGGY_X := 550.0
 const LANE_LOW_OFFSET := 72.0
 const LANE_HIGH_OFFSET := 232.0
 const JUMP_HEIGHT := 185.0
 const JUMP_DURATION := 0.72
-const SLOT_SPACING := 290.0
+## Écart entre deux bulles : plus grand que la zone touchée pendant un saut, pour qu'un saut n'en attrape qu'une.
+const SLOT_SPACING := 340.0
 ## Pause entre la phrase et le mot à attraper (niveau 3), en secondes.
 const SPEECH_PAUSE := 0.6
 
@@ -33,8 +34,10 @@ const DECOR_PATH := "res://assets/images/course_decor.png"
 const BUGGY_PATH := "res://assets/buggy/Mini_Dune_Buggy.glb"
 const CHEST_CLOSED_PATH := "res://assets/Pirate Kit - Nov 2023/glTF/Prop_Chest_Closed.gltf"
 const CHEST_GOLD_PATH := "res://assets/Pirate Kit - Nov 2023/glTF/Prop_Chest_Gold.gltf"
-const SFX_GOOD_PATH := "res://assets/voix/zap_good.mp3"
-const SFX_ERROR_PATH := "res://assets/voix/zap_error.mp3"
+## Bonne bulle : correct.mp3 ; s'il n'est pas (encore) dans assets/voix, on garde zap_good.mp3.
+const SFX_GOOD_PATH := "res://assets/voix/correct.mp3"
+const SFX_GOOD_FALLBACK_PATH := "res://assets/voix/zap_good.mp3"
+const SFX_ERROR_PATH := "res://assets/voix/erreur_volcan.mp3"
 const SFX_JUMP_PATH := "res://assets/voix/jump.mp3"
 
 const WHEEL_NODES := ["node_id60", "node_id67", "node_id53", "node_id72"]
@@ -862,6 +865,8 @@ func _load_sfx() -> void:
 	add_child(_sfx_player)
 	if ResourceLoader.exists(SFX_GOOD_PATH):
 		_sfx_good = load(SFX_GOOD_PATH) as AudioStream
+	elif ResourceLoader.exists(SFX_GOOD_FALLBACK_PATH):
+		_sfx_good = load(SFX_GOOD_FALLBACK_PATH) as AudioStream
 	if ResourceLoader.exists(SFX_ERROR_PATH):
 		_sfx_error = load(SFX_ERROR_PATH) as AudioStream
 	if ResourceLoader.exists(SFX_JUMP_PATH):
