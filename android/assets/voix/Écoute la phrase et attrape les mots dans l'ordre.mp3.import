@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b1nh6eskrliag"
+path="res://.godot/imported/Écoute la phrase et attrape les mots dans l'ordre.mp3-6c21215232fa4ea5b34c4fbafb8a97b8.mp3str"
+
+[deps]
+
+source_file="res://assets/voix/Écoute la phrase et attrape les mots dans l'ordre.mp3"
+dest_files=["res://.godot/imported/Écoute la phrase et attrape les mots dans l'ordre.mp3-6c21215232fa4ea5b34c4fbafb8a97b8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

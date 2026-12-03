@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddupaykuvq3i7"
+path="res://.godot/imported/l'école commence.mp3-735a89248c80cfe587169044fe97f60b.mp3str"
+
+[deps]
+
+source_file="res://assets/voix/l'école commence.mp3"
+dest_files=["res://.godot/imported/l'école commence.mp3-735a89248c80cfe587169044fe97f60b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
