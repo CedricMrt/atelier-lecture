@@ -1,7 +1,7 @@
 # Fiche Play Store : textes et réponses (français)
 
 À adapter au moment de la publication : la fiche doit décrire **ce que l'appli fait vraiment** à ce moment-là
-(aujourd'hui 2 jeux sur 6 sont écrits). Les limites de caractères sont celles du Play Store.
+(les six jeux sont écrits). Les limites de caractères sont celles du Play Store.
 
 ## Texte principal
 
@@ -14,7 +14,7 @@ Lettres en Quête
 **Description courte** (80 caractères au plus) :
 
 ```
-Jeux de lecture magiques pour les 5-8 ans : sons, lettres et mots. Sans compte.
+Six jeux de lecture pour les 5-8 ans : sons, lettres et mots. Sans compte.
 ```
 
 **Description complète** (4000 caractères au plus) :
@@ -22,18 +22,24 @@ Jeux de lecture magiques pour les 5-8 ans : sons, lettres et mots. Sans compte.
 ```
 Lettres en Quête, c'est l'aventure de la lecture pour les enfants de 5 à 8 ans !
 
-Un petit magicien invite ton enfant à traverser des mondes fantastiques. Pour avancer, il doit écouter, reconnaître les sons, repérer les lettres et construire des mots. Les parties sont courtes, rigolotes et adaptées à son niveau.
+Pour avancer, ton enfant écoute, reconnaît les sons, repère les lettres et construit des mots. Les parties sont courtes, rigolotes et adaptées à son niveau, avec des décors animés et de la musique.
 
-DES JEUX POUR APPRENDRE EN S'AMUSANT
+SIX JEUX POUR APPRENDRE EN S'AMUSANT
 • Le pont du volcan : écoute le mot, touche les lettres dans le bon ordre et traverse la lave sans tomber.
-• Dedans ou pas dedans ? : un jeu de rapidité pour entraîner l'œil à repérer les lettres.
-• D'autres jeux de sons, de mots et de rythme arrivent au fil des mises à jour.
+• Dedans ou pas ? : une suite de lettres clignote, la lettre proposée y était-elle ? Un jeu de mémoire visuelle et de rapidité.
+• La chasse aux fantômes : écoute un son ou un mot et touche le fantôme qui porte la bonne réponse.
+• Les mots mêlés : retrouve les mots cachés dans la grille, comme sur une carte au trésor.
+• Le pont des castors : complète le mot avec le bon groupe de lettres pour reconstruire le pont.
+• La course au rythme : écoute le mot, saute pour attraper la bonne bulle. On saute en touchant le bouton ou en inclinant la tablette.
 
 UNE VOIX QUI LIT LES MOTS
-Chaque mot est dit à voix haute par la synthèse vocale de l'appareil, en français.
+Les consignes, les mots et les phrases sont dits à voix haute, en français. Pas besoin de savoir lire pour comprendre ce qu'il faut faire.
 
 UN NIVEAU QUI S'ADAPTE
-Plus l'enfant réussit, plus les mots deviennent longs. S'il hésite, le jeu reste simple. Des étoiles récompensent chaque réussite.
+Chaque jeu propose trois niveaux. Plus l'enfant réussit, plus les mots deviennent longs. S'il hésite, le jeu reste simple et l'aide arrive au bon moment. Des étoiles récompensent chaque réussite, et les bonnes réponses enchaînées rapportent encore plus.
+
+UNE BOUTIQUE POUR SE FAIRE PLAISIR
+Avec les étoiles gagnées en jouant, l'enfant habille son personnage : chapeaux, capes, objets, et même de nouveaux personnages. Aucun achat avec de l'argent réel.
 
 PLUSIEURS JOUEURS SUR LA MÊME TABLETTE
 Chaque enfant choisit son personnage et retrouve sa progression : parfait à la maison pour les frères et sœurs, ou en classe quand les tablettes sont partagées.
@@ -41,7 +47,7 @@ Chaque enfant choisit son personnage et retrouve sa progression : parfait à la 
 RESPECT DE LA VIE PRIVÉE
 • Aucun compte à créer, aucun e-mail demandé.
 • Les prénoms et les progrès restent sur l'appareil.
-• Des publicités adaptées aux enfants peuvent apparaître avant certains jeux. Elles ne sont jamais personnalisées.
+• Des publicités adaptées aux enfants peuvent apparaître entre deux parties. Elles ne sont jamais personnalisées.
 • Un adulte gère les joueurs grâce à une petite question réservée aux grands.
 
 Lettres en Quête est un jeu pour s'entraîner et se faire plaisir. Il ne remplace pas l'accompagnement d'un adulte, d'un enseignant ou d'un orthophoniste.
@@ -82,9 +88,9 @@ Lettres en Quête est un jeu pour s'entraîner et se faire plaisir. Il ne rempla
 Catégorie « Application de référence, d'actualités ou éducative » (ou « Jeu » si Google l'impose).
 Réponses prévues : aucune violence, aucun contenu sexuel, aucun langage grossier, aucune substance,
 aucun jeu d'argent, **pas de partage de position**, **pas d'interaction entre utilisateurs**, **pas d'achats numériques**.
-Les avatars « squelettes » du jeu sont des personnages dessinés, sans combat : réponds en connaissance de cause
-(si tu gardes des combats dans un futur jeu, la classification change).
-Résultat attendu : **PEGI 3** (ou équivalent).
+Points à déclarer honnêtement : la boutique propose des accessoires de personnage de style fantaisie (épées, haches, arcs), et la Chasse aux fantômes
+consiste à toucher des fantômes dessinés avec un rayon, sans sang ni combat. Réponds aux questions telles qu'elles sont posées :
+si le questionnaire retient de la « violence fantastique légère », la note peut passer de PEGI 3 à **PEGI 7**, ce qui reste compatible avec le public visé.
 
 ## Visuels
 
