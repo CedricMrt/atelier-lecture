@@ -30,6 +30,14 @@ const SLOT_SPACING := 340.0
 ## Pause entre la phrase et le mot à attraper (niveau 3), en secondes.
 const SPEECH_PAUSE := 0.6
 
+## Musique de fond : un morceau par niveau (assets/voix/rythme_music_1.mp3, _2, _3), en boucle.
+const MUSIC_PATH := "res://assets/voix/rythme_music_%d.mp3"
+## Volumes en décibels : la musique reste discrète, et elle baisse encore quand une voix parle.
+const MUSIC_DB := -15.0
+const MUSIC_DUCK_DB := -28.0
+const MUSIC_SILENT_DB := -60.0
+const MUSIC_FADE := 0.35
+
 const DECOR_PATH := "res://assets/images/course_decor.png"
 const BUGGY_PATH := "res://assets/buggy/Mini_Dune_Buggy.glb"
 const CHEST_CLOSED_PATH := "res://assets/Pirate Kit - Nov 2023/glTF/Prop_Chest_Closed.gltf"
@@ -124,6 +132,9 @@ var _sfx_player: AudioStreamPlayer
 var _sfx_good: AudioStream
 var _sfx_error: AudioStream
 var _sfx_jump: AudioStream
+var _music_player: AudioStreamPlayer
+var _music_tween: Tween
+var _speaking := 0  # nombre de voix en cours : la musique ne remonte que quand il n'y en a plus
 
 
 ## Décor défilant sans raccord : alterne l'image normale et son reflet horizontal.
@@ -377,6 +388,7 @@ func _ready() -> void:
 
 	_build_hud()
 	_load_sfx()
+	_load_music()
 	_request_buggy()
 	_build_running_avatar()
 
@@ -873,6 +885,61 @@ func _load_sfx() -> void:
 		_sfx_jump = load(SFX_JUMP_PATH) as AudioStream
 
 
+## Prépare la musique du niveau (rien si le fichier manque), mise en boucle ; elle démarre avec la partie.
+func _load_music() -> void:
+	var path := MUSIC_PATH % level
+
+	if not ResourceLoader.exists(path):
+		return
+
+	var stream := load(path) as AudioStream
+
+	if stream == null:
+		return
+
+	if stream is AudioStreamMP3:
+		(stream as AudioStreamMP3).loop = true
+	elif stream is AudioStreamOggVorbis:
+		(stream as AudioStreamOggVorbis).loop = true
+
+	_music_player = AudioStreamPlayer.new()
+	_music_player.stream = stream
+	_music_player.volume_db = MUSIC_SILENT_DB
+	add_child(_music_player)
+
+
+func _fade_music(target_db: float, duration: float) -> void:
+	if _music_player == null or not is_instance_valid(_music_player):
+		return
+
+	if _music_tween != null and _music_tween.is_valid():
+		_music_tween.kill()
+
+	_music_tween = create_tween()
+	_music_tween.tween_property(_music_player, "volume_db", target_db, duration)
+
+
+func _start_music() -> void:
+	if _music_player == null:
+		return
+
+	_music_player.play()
+	_fade_music(MUSIC_DUCK_DB if _speaking > 0 else MUSIC_DB, 0.8)
+
+
+## Une voix : la musique baisse pendant qu'elle parle, puis remonte quand plus aucune voix n'est en cours.
+func _say(text: String) -> void:
+	_speaking += 1
+	_fade_music(MUSIC_DUCK_DB, MUSIC_FADE)
+
+	await Speech.speak(text)
+
+	_speaking = maxi(_speaking - 1, 0)
+
+	if _speaking == 0 and _alive and not _finishing:
+		_fade_music(MUSIC_DB, 0.6)
+
+
 func _play_sfx(stream: AudioStream) -> void:
 	if stream != null and is_instance_valid(_sfx_player):
 		_sfx_player.stream = stream
@@ -994,9 +1061,10 @@ func _start_game() -> void:
 	_last_sentence_id = -1
 	_running = true
 	_update_hud()
+	_start_music()
 
 	var intro := VOICE_INTRO_SENTENCES if level >= 3 else VOICE_INTRO_WORDS
-	await Speech.speak(intro)
+	await _say(intro)
 	if not _alive:
 		return
 
@@ -1027,7 +1095,7 @@ func _speak_current() -> void:
 	var texts := Logic.texts_to_say(_current)
 
 	for i in texts.size():
-		await Speech.speak(String(texts[i]))
+		await _say(String(texts[i]))
 
 		if not _alive or _finishing:
 			return
@@ -1041,7 +1109,7 @@ func _replay_word() -> void:
 		return
 
 	# Le haut-parleur redit le mot à attraper (jamais toute la phrase, pour ne pas la donner en entier à chaque fois).
-	Speech.speak(Logic.word_to_say(_current))
+	_say(Logic.word_to_say(_current))
 
 
 func _spawn_wave() -> void:
@@ -1118,7 +1186,7 @@ func _requeue_wave() -> void:
 	if not _alive or _finishing or _resolving_catch:
 		return
 
-	await Speech.speak(Logic.word_to_say(_current))
+	await _say(Logic.word_to_say(_current))
 	if not _alive or _finishing or _resolving_catch:
 		return
 
@@ -1198,6 +1266,7 @@ func _finish_game() -> void:
 	_bubbles.clear_bubbles()
 	_jump_button.disabled = true
 	_speaker.disabled = true
+	_fade_music(MUSIC_SILENT_DB, 1.2)
 
 	var slow_tween := create_tween()
 	slow_tween.tween_property(self, "_scroll_speed", 0.0, 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -1209,7 +1278,7 @@ func _finish_game() -> void:
 	_play_avatar(ANIM_CHEER, true)
 	_open_chest()
 
-	await Speech.speak(_praise())
+	await _say(_praise())
 	if not _alive:
 		return
 
