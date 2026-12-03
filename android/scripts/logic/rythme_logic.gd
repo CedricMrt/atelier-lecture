@@ -82,6 +82,38 @@ static func default_rounds_for(level: int) -> int:
 	return int(config_for(level)["rounds"])
 
 
+## Ce que la voix dit au début d'une manche, dans l'ordre :
+## - niveaux 1 et 2 : le mot ;
+## - niveau 3 : la phrase entière quand on commence la phrase (premier mot), puis, à chaque manche, le mot à attraper.
+static func texts_to_say(round_item: Dictionary) -> Array:
+	var word := word_to_say(round_item)
+
+	if int(round_item.get("level", 1)) >= 3 and int(round_item.get("word_index", 0)) == 0:
+		return [String(round_item["sentence"]), word]
+
+	return [word]
+
+
+## Le mot à attraper tel qu'on le dit (au niveau 3, `spoken` est la phrase, pas le mot).
+static func word_to_say(round_item: Dictionary) -> String:
+	if int(round_item.get("level", 1)) >= 3:
+		return String(round_item["word"])
+
+	return String(round_item["spoken"])
+
+
+## Tous les textes dits par le jeu (mots, phrases, mots des phrases), pour vérifier les enregistrements MP3.
+static func all_voice_texts() -> Array:
+	var texts: Array = all_single_words()
+
+	for entry in LEVEL_3_SENTENCES:
+		for text in [String(entry["sentence"])] + (entry["words"] as Array):
+			if not texts.has(String(text)):
+				texts.append(String(text))
+
+	return texts
+
+
 ## Tous les mots simples (niveaux 1 et 2), utiles pour vérifier les enregistrements MP3.
 static func all_single_words() -> Array:
 	var words: Array = LEVEL_1_WORDS.duplicate()

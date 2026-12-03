@@ -16,8 +16,9 @@ const Outfit = preload("res://scripts/logic/avatar_outfit.gd")
 const W := 1280.0
 const H := 720.0
 
-## Hauteur de la route en pixels (référence 1280 × 720), facile à ajuster au premier essai.
-const ROAD_Y := 565.0
+## Hauteur des pieds de l'avatar et des roues du buggy, en pixels (référence 1280 × 720).
+## La bande de terre du décor course_decor.png occupe y = 580 à 660 : on pose tout au milieu.
+const ROAD_Y := 620.0
 const AVATAR_X := 210.0
 const BUGGY_X := 510.0
 const LANE_LOW_OFFSET := 72.0
@@ -25,6 +26,8 @@ const LANE_HIGH_OFFSET := 232.0
 const JUMP_HEIGHT := 185.0
 const JUMP_DURATION := 0.72
 const SLOT_SPACING := 290.0
+## Pause entre la phrase et le mot à attraper (niveau 3), en secondes.
+const SPEECH_PAUSE := 0.6
 
 const DECOR_PATH := "res://assets/images/course_decor.png"
 const BUGGY_PATH := "res://assets/buggy/Mini_Dune_Buggy.glb"
@@ -1011,24 +1014,29 @@ func _begin_round() -> void:
 	_spawn_wave()
 
 
+## Dicte la manche : au niveau 3, la phrase entière en premier mot de la phrase, puis toujours le mot à attraper.
 func _speak_current() -> void:
 	if _current.is_empty():
 		return
 
-	if level >= 3:
-		var sid := int(_current.get("sentence_id", -1))
-		if sid != _last_sentence_id or _waiting_next_wave:
-			_last_sentence_id = sid
-			await Speech.speak(String(_current["spoken"]))
-	else:
-		await Speech.speak(String(_current["spoken"]))
+	var texts := Logic.texts_to_say(_current)
+
+	for i in texts.size():
+		await Speech.speak(String(texts[i]))
+
+		if not _alive or _finishing:
+			return
+
+		if i < texts.size() - 1:
+			await get_tree().create_timer(SPEECH_PAUSE).timeout
 
 
 func _replay_word() -> void:
 	if _current.is_empty() or _finishing:
 		return
 
-	Speech.speak(String(_current["spoken"]))
+	# Le haut-parleur redit le mot à attraper (jamais toute la phrase, pour ne pas la donner en entier à chaque fois).
+	Speech.speak(Logic.word_to_say(_current))
 
 
 func _spawn_wave() -> void:
@@ -1105,7 +1113,7 @@ func _requeue_wave() -> void:
 	if not _alive or _finishing or _resolving_catch:
 		return
 
-	await Speech.speak(String(_current["spoken"]))
+	await Speech.speak(Logic.word_to_say(_current))
 	if not _alive or _finishing or _resolving_catch:
 		return
 

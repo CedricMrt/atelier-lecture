@@ -110,6 +110,22 @@ static func _test_rounds(t) -> void:
 		idx += 3
 	t.check(ok3, "rythme niveau 3 : 9 bulles sur 3 phrases, mots attrapés strictement dans l'ordre")
 
+	# Dictée : le mot à attraper est dit à chaque manche ; la phrase seulement avant le 1er mot de la phrase (niveau 3).
+	var say_ok := true
+	for item in r3:
+		var said: Array = Logic.texts_to_say(item)
+		say_ok = say_ok and String(said[said.size() - 1]) == String(item["word"])
+		say_ok = say_ok and (said.size() == 2) == (int(item["word_index"]) == 0)
+		if said.size() == 2:
+			say_ok = say_ok and String(said[0]) == String(item["sentence"])
+	t.check(say_ok, "rythme niveau 3 : le mot à attraper est dicté à chaque manche, la phrase avant le premier mot")
+
+	var say_ok_12 := true
+	for lvl in [1, 2]:
+		for item in Logic.make_rounds(lvl, -1, rng):
+			say_ok_12 = say_ok_12 and Logic.texts_to_say(item) == [String(item["word"])]
+	t.check(say_ok_12, "rythme niveaux 1 et 2 : seul le mot est dicté, à chaque manche")
+
 
 static func _test_waves(t) -> void:
 	var rng := RandomNumberGenerator.new()
@@ -214,11 +230,11 @@ static func _report_voices() -> void:
 	var recordings: Dictionary = VoiceFiles.index_from(DirAccess.get_files_at("res://assets/voix/"))
 	var missing: Array = []
 
-	for word in Logic.all_single_words():
+	for word in Logic.all_voice_texts():
 		if not recordings.has(VoiceFiles.key(String(word))):
 			missing.append(String(word))
 
 	if missing.is_empty():
-		print("ok     : rythme : tous les mots simples ont leur MP3")
+		print("ok     : rythme : tous les mots et phrases ont leur MP3")
 	else:
 		print("info   : rythme : %d mot(s) en synthèse vocale (%s)" % [missing.size(), ", ".join(PackedStringArray(missing))])
