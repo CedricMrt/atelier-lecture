@@ -6,6 +6,7 @@ android/.godot/
 android/.import/
 android/export_presets.cfg
 android/android/build/
+Godot_v4.7.2.exe
 
 # Clés de signature Android : ne jamais les versionner
 *.keystore

@@ -42,9 +42,9 @@ const LIST := [
 	{
 		"id": "rythme",
 		"title": "Course au rythme",
-		"description": "Tape les syllabes en rythme pour enchaîner les combos.",
+		"description": "Lis les mots et attrape les bonnes bulles.",
 		"color": Color(0.85, 0.30, 0.55),
-		"available": false,
+		"available": true,
 	},
 ]
 

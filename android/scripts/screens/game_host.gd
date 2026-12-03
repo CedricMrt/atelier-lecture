@@ -12,6 +12,7 @@ const DedansGame = preload("res://scripts/games/dedans_game.gd")
 const GhostGame = preload("res://scripts/games/ghost_game.gd")
 const WordSearchGame = preload("res://scripts/games/wordsearch_game.gd")
 const BridgeGame = preload("res://scripts/games/bridge_game.gd")
+const RythmeGame = preload("res://scripts/games/rythme_game.gd")
 
 ## Variable de chaque jeu qui contient le score affiché pendant la partie (l'étoile en haut à droite).
 ## C'est ce score qui s'ajoute au total d'étoiles du joueur.
@@ -21,6 +22,7 @@ const SCORE_PROPERTY := {
 	"fantomes": "_points",
 	"mots-meles": "_points",
 	"castors": "_points",
+	"rythme": "_points",
 }
 
 var profile_id: String = ""
@@ -83,6 +85,9 @@ func _start_game() -> void:
 	elif game_id == "castors":
 		_game = BridgeGame.new()
 		_game.setup(level, 6, profile["avatar_id"])
+	elif game_id == "rythme":
+		_game = RythmeGame.new()
+		_game.setup(level, -1, profile["avatar_id"])
 	else:
 		_game = VolcanoGame.new()
 		_game.setup(level, 5, profile["avatar_id"])

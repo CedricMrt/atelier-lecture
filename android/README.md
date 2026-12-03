@@ -1,28 +1,33 @@
 # Lettres en Quête : application Android (Godot 4)
 
 Application pour enfants de 5 à 8 ans : six mini-jeux de lecture, sans compte ni serveur.
-Tout reste sur l'appareil. Indépendante de l'appli de classe (`apps/`).
+Tout reste sur l'appareil.
 
 ## État actuel
 
-- **Démarrage** : image de lancement Android (le logo), qui glisse à gauche pendant que le titre se forme en tuiles de lettres et que les modèles 3D se chargent en tâche de fond, puis « Touche pour jouer » (`scripts/screens/splash.gd`).
-- Police **Fredoka** (`assets/fonts/`), logo dans `assets/images/logo_appli.png`. Tout pour la fiche du Play Store dans [`store/`](store/README.md) (textes, politique de confidentialité, icône, image de présentation, guide d'export) ; icône adaptative Android dans `assets/icons/`.
-- Aucun compte, y compris Google : les joueurs et les réglages sont propres à chaque appareil. Plusieurs tablettes avec le même compte Google ne partagent donc rien.
-- Écran « Qui joue ? » : profils locaux (prénom + avatar), « Gérer » protégé par une question d'adulte.
-- Progression par jeu et par joueur, niveaux adaptatifs (1 à 3), étoiles. Fichier : `user://profiles.json`.
-- Voix : synthèse vocale du système (`DisplayServer.tts_*`), voix française cherchée au démarrage.
-- Pub : avant un jeu (jamais au lancement, un jeu sur quatre au plus, 3 minutes d'écart minimum). Code AdMob prêt (mode enfants), à activer avec le plugin : [`store/ads-setup.md`](store/ads-setup.md). Sans plugin : simulation sur PC, aucune pub dans une version publiée.
-- Jeu 1 **Pont du volcan** jouable, décor et personnage provisoires (dessinés par code, en 2D).
-- Les cinq autres jeux sont annoncés « Bientôt ».
-- Paysage uniquement, rendu « GL Compatibility » (fonctionne sur les tablettes d'entrée de gamme).
+- **Démarrage** (`scripts/screens/splash.gd`) : logo Android qui glisse à gauche pendant que le titre se forme en tuiles de lettres et que les modèles 3D se chargent en tâche de fond, puis « Touche pour jouer ».
+- **Profils et avatars** (`scripts/screens/who_plays.gd`, `scripts/autoload/profiles.gd`) : jusqu'à 12 profils locaux (`user://profiles.json`, aucun compte ni synchronisation distante), prénom + avatar 3D (10 personnages KayKit gratuits + 4 pirates déblocables), suppression protégée par une question d'adulte (`scripts/ui/adult_gate.gd`).
+- **Accueil et progression** (`scripts/screens/home.gd`, `scripts/logic/progression.gd`, `scripts/logic/score_rules.gd`) : écran « À quoi on joue ? » avec captures des jeux (`assets/images/captures/`), niveaux adaptatifs (1 à 3) par jeu et par joueur, et étoiles gagnées en partie (5 étoiles par bonne réponse × combo jusqu'à ×5).
+- **Boutique 3D** (`scripts/screens/shop.gd`, `scripts/logic/shop.gd`, [`docs/boutique.md`](docs/boutique.md)) : onglets **Tête**, **Dos**, **Main** et **Pirates** pour essayer gratuitement sur l'aperçu 3D, acheter avec les étoiles et équiper accessoires, armes/boucliers et personnages pirates complets.
+- **Mini-jeux (5 sur 6 jouables)** (`scripts/data/games.gd`, `scripts/games/`) :
+  1. **Pont du volcan** (`volcano_game.gd`) : jeu en 3D (décors KayKit Medieval Hexagon, dalles Stylized Nature Kit, coffre Pirate Kit, avatar du joueur), écoute le mot et traverse la lave sur les bonnes lettres.
+  2. **Dedans ou pas ?** (`dedans_game.gd`) : entraînement de l'empan visuel sur une suite de lettres affichée brièvement.
+  3. **Chasse aux fantômes** (`ghost_game.gd`) : décor spatial, rover (`Rover_1.gltf`) avec l'avatar du joueur et fantômes 3D (`Ghost.gltf`), écoute de syllabes, sons et positions dans le mot.
+  4. **Mots mêlés** (`wordsearch_game.gd`) : grille en carte au trésor avec l'avatar et le coffre en 3D, images-indices (`assets/images/words/<mot>.png`) et sélection des mots cachés au glissé.
+  5. **Pont des castors** (`bridge_game.gd`) : complète le mot entendu avec le bon groupe de lettres sur les rondins, puis traversée du buggy 3D (`Mini_Dune_Buggy.glb`).
+  6. **Course au rythme** (`rythme`) : annoncé « Bientôt » (`"available": false` dans `scripts/data/games.gd`), reste à développer.
+- **Voix** (`scripts/autoload/speech.gd`, `scripts/logic/voice_files.gd`) : enregistrements MP3 (`assets/voix/`) joués en priorité, avec synthèse vocale du système (`DisplayServer.tts_*`, voix française cherchée au démarrage) en secours.
+- **Publicité** (`scripts/autoload/ads.gd`, `scripts/ads/ad_backend_admob.gd`, `scripts/logic/ad_rules.gd`) : avant un jeu uniquement (jamais au lancement, un jeu sur quatre au plus, 3 minutes d'écart minimum). Code et plugins (`addons/admob/`, `addons/no_ad_id/`) prêts en mode « Familles », à configurer avec les vrais identifiants ([`store/ads-setup.md`](store/ads-setup.md)) ; simulation en développement, aucune pub en release sans configuration.
+- **Identité visuelle et Play Store** : police **Fredoka** (`assets/fonts/`), icône adaptative Android (`assets/icons/`), et kit complet dans [`store/`](store/README.md) (fiches FR, politique de confidentialité + script GitHub Pages, sécurité des données, guide d'export, icône 512 × 512 et bannière 1024 × 500).
+- **Affichage** : paysage uniquement (`1280 × 720`), rendu « GL Compatibility » (compatible avec les tablettes d'entrée de gamme).
 
 ## Ouvrir et lancer sur le PC
 
-1. Installer **Godot 4.3 ou plus récent** (version standard, pas « .NET ») : https://godotengine.org
+1. Installer **Godot 4.7** (ou 4.3+ standard, pas « .NET ») : https://godotengine.org
 2. Godot → *Importer* → choisir `android/project.godot`.
-3. Touche F5 pour lancer. Si Godot propose de convertir le projet vers sa version, accepter.
+3. Touche **F5** pour lancer.
 
-Sur PC, la voix française dépend des voix Windows installées.
+Sur PC, la synthèse vocale de secours dépend des voix françaises installées sur Windows (les enregistrements `assets/voix/` sont joués directement).
 
 ## Vérifier la logique
 
@@ -32,46 +37,43 @@ Depuis le dossier `android/` :
 godot --headless --path . --script tests/run_tests.gd
 ```
 
-Code de sortie 0 si tout passe. (Remplacer `godot` par le chemin de l'exécutable si besoin.)
+Code de sortie `0` si tout passe (couvre progression, règles de publicité, correspondance des fichiers vocaux, règles de score, logique des jeux et boutique via `run_tests.gd`, `boutique_tests.gd`, `bridge_tests.gd` et `wordsearch_tests.gd`). Remplacer `godot` par le chemin de l'exécutable si besoin.
 
-## Fabriquer l'APK pour ton téléphone
+## Fabriquer l'APK ou l'AAB pour Android
 
-Prérequis : **JDK 17**, **Android Studio** (pour le SDK Android), et un téléphone en mode développeur.
+Prérequis : **JDK 17**, **Android Studio** (pour le SDK Android) et un téléphone en mode développeur pour le test direct.
 
-1. Godot → *Éditeur → Paramètres de l'éditeur → Export → Android* : indiquer le dossier du SDK et celui du JDK.
-2. *Projet → Installer le modèle d'exportation* (une seule fois).
-3. *Projet → Exporter… → Ajouter… → Android*. Cocher **Use Gradle Build** n'est pas nécessaire pour un premier essai.
-4. Brancher le téléphone, activer le débogage USB, puis bouton « Déploiement en un clic » en haut à droite.
-
-**Avant de publier**, dans le préréglage d'export : changer l'identifiant du paquet
-(`com.tonnom.jeuxdelecture`, il ne pourra plus changer après publication) et créer une clé de
-signature (à sauvegarder précieusement). `export_presets.cfg` est ignoré par Git parce qu'il peut
-contenir les mots de passe de la clé.
+- Pour les tests sur appareil : *Projet → Exporter… → Android* puis « Déploiement en un clic » ou export `.apk`.
+- Pour le Google Play Store (format `.aab` obligatoire) : suivre le guide détaillé [`store/export-android.md`](store/export-android.md).
+- Identifiant du paquet retenu : `io.github.cedricmrt.lettresenquete` (défini dans [`store/README.md`](store/README.md), ne plus le modifier après publication). `export_presets.cfg` et les clés de signature (`*.keystore`, `*.jks`) sont ignorés par Git.
 
 ## Organisation
 
 ```
 android/
   project.godot
-  scenes/main.tscn          scène de départ (le reste est construit par code)
+  CREDITS.md                sources et licences des modèles 3D, images, sons et polices
+  addons/                   plugins Godot (admob, no_ad_id)
+  docs/                     documentation boutique et maquettes
+  scenes/main.tscn          seule scène .tscn (le reste est construit par code)
   scripts/
-    main.gd                 passe d'un écran à l'autre, bouton « retour » d'Android
-    autoload/               profiles.gd (sauvegarde), speech.gd (voix), ads.gd (moment des pubs)
-    ads/                    fournisseur de pub (ad_backend_admob.gd : AdMob via plugin, mode enfants)
-    data/                   games.gd (catalogue), avatars.gd
-    logic/                  règles pures, testées : progression, pubs, Pont du volcan
-    screens/                who_plays.gd, home.gd, game_host.gd
-    games/                  un fichier par jeu (volcano_game.gd)
-    ui/                     boutons, boîtes de dialogue, avatars, étoiles
-  tests/run_tests.gd
-  assets/                   modèles 3D (glTF/GLB uniquement), images, sons (voir CREDITS.md)
+    main.gd                 navigation entre écrans, accessoires d'avatar, bouton retour Android
+    ads/                    fournisseur AdMob (ad_backend.gd, ad_backend_admob.gd)
+    autoload/               profiles.gd (sauvegarde), speech.gd (voix), ads.gd (pubs)
+    data/                   games.gd (catalogue), avatars.gd, weapons.gd, ad_config.gd
+    logic/                  règles pures testées (jeux, boutique, progression, score, voix, pubs)
+    screens/                splash.gd, who_plays.gd, home.gd, game_host.gd, shop.gd
+    games/                  volcano_game.gd, dedans_game.gd, ghost_game.gd, wordsearch_game.gd, bridge_game.gd
+    ui/                     composants réutilisables (ui.gd, modal.gd, adult_gate.gd, aperçus 3D…)
+  tests/                    run_tests.gd, boutique_tests.gd, bridge_tests.gd, wordsearch_tests.gd
+  assets/                   modèles 3D (glTF/GLB), voix MP3, sons, police Fredoka, images, icônes
+  store/                    ressources et guides de publication Google Play Store
 ```
 
 ## À prévoir ensuite
 
-- Vrais graphismes en 3D (voir `CREDITS.md`) : personnages, décors, avatars, écran des mondes.
-- Image-indice des mots : déposer `assets/images/words/<mot>.png`, elle s'affichera toute seule.
-- Sons et musique libres de droits.
-- Les cinq autres jeux.
-- Vrai plugin publicitaire certifié « Familles » (pubs de test pendant le développement).
-- Vérifier la sauvegarde automatique d'Android (restauration des profils sur un nouveau téléphone).
+- Développer le 6e jeu : **Course au rythme** (`rythme`).
+- Ajouter les apparences de fantômes dans la boutique (prévues dans [`docs/boutique.md`](docs/boutique.md)).
+- Vérifier / compléter les images-indices des mots (`assets/images/words/<mot>.png`) si de nouveaux mots sont ajoutés.
+- Prendre les captures d'écran définitives (téléphone, tablettes 7" et 10") et publier la page de confidentialité sur GitHub Pages (`gh-pages`, voir [`store/README.md`](store/README.md)).
+- Renseigner les identifiants AdMob définitifs (ou publier sans pub dans un premier temps) et tester la sauvegarde/restauration Android (`user://profiles.json`) sur tablette.
