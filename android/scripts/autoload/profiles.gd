@@ -51,7 +51,7 @@ func create_profile(player_name: String, avatar_id: String) -> Dictionary:
 		"progress": {},
 		"owned": [],
 		"equipped": [],
-		"shop-seen": false,
+		"shop_seen": false,
 	}
 
 	profiles.append(profile)
