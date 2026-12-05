@@ -48,7 +48,12 @@ const CAR_SIZE := 3.0
 ## Si la voiture regarde du mauvais côté (elle recule en arrivant), change cette valeur
 ## (PI / 2.0 ou -PI / 2.0). Le sens de rotation des roues s'adapte tout seul.
 const CAR_YAW := PI / 2.0
-const CAR_POS := Vector3(-5.2, -1.9, 0.0)
+## y : hauteur des roues. Le sol lunaire du fond commence à 85 % de la hauteur de l'écran (bande y = 925 à 1080 sur 1080) :
+## à -1.9 les roues étaient posées sur la ligne d'horizon, au bord du sol ; à -2.45 elles sont au milieu de la bande.
+const CAR_POS := Vector3(-5.2, -2.45, 0.0)
+## Ombre portée sous la voiture : largeur et profondeur (en unités du monde) et opacité au centre.
+const CAR_SHADOW_SIZE := Vector2(4.4, 1.9)
+const CAR_SHADOW_ALPHA := 0.55
 ## Arrivée : le véhicule part hors de l'écran, à gauche.
 const CAR_START_X := -13.5
 const DRIVE_TIME := 1.8
@@ -664,7 +669,38 @@ func _build_car() -> void:
 			_find_wheels(inner, inner.scale.x)
 
 	_car.add_child(model)
+	_car.add_child(_make_car_shadow())
 	_build_avatar(roof)
+
+
+## Une tache sombre et floue posée à plat sous les roues : sans elle, la voiture semble flotter.
+func _make_car_shadow() -> MeshInstance3D:
+	var gradient := Gradient.new()
+	gradient.colors = PackedColorArray([Color(0.0, 0.0, 0.05, CAR_SHADOW_ALPHA), Color(0.0, 0.0, 0.05, 0.0)])
+
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.0, 0.5)
+	texture.width = 128
+	texture.height = 128
+
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_texture = texture
+
+	var quad := QuadMesh.new()
+	quad.size = CAR_SHADOW_SIZE
+
+	var shadow := MeshInstance3D.new()
+	shadow.mesh = quad
+	shadow.material_override = mat
+	shadow.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	shadow.position = Vector3(0.0, 0.03, 0.0)
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return shadow
 
 
 ## L'avatar du joueur est posé sur le toit, enfoncé : seul le haut du corps dépasse.
