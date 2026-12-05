@@ -9,13 +9,13 @@ Tout reste sur l'appareil.
 - **Profils et avatars** (`scripts/screens/who_plays.gd`, `scripts/autoload/profiles.gd`) : jusqu'à 12 profils locaux (`user://profiles.json`, aucun compte ni synchronisation distante), prénom + avatar 3D (10 personnages KayKit gratuits + 4 pirates déblocables), suppression protégée par une question d'adulte (`scripts/ui/adult_gate.gd`).
 - **Accueil et progression** (`scripts/screens/home.gd`, `scripts/logic/progression.gd`, `scripts/logic/score_rules.gd`) : écran « À quoi on joue ? » avec captures des jeux (`assets/images/captures/`), niveaux adaptatifs (1 à 3) par jeu et par joueur, et étoiles gagnées en partie (5 étoiles par bonne réponse × combo jusqu'à ×5).
 - **Boutique 3D** (`scripts/screens/shop.gd`, `scripts/logic/shop.gd`, [`docs/boutique.md`](docs/boutique.md)) : onglets **Tête**, **Dos**, **Main** et **Pirates** pour essayer gratuitement sur l'aperçu 3D, acheter avec les étoiles et équiper accessoires, armes/boucliers et personnages pirates complets.
-- **Mini-jeux (5 sur 6 jouables)** (`scripts/data/games.gd`, `scripts/games/`) :
+- **Six mini-jeux jouables** (`scripts/data/games.gd`, `scripts/games/`) :
   1. **Pont du volcan** (`volcano_game.gd`) : jeu en 3D (décors KayKit Medieval Hexagon, dalles Stylized Nature Kit, coffre Pirate Kit, avatar du joueur), écoute le mot et traverse la lave sur les bonnes lettres.
   2. **Dedans ou pas ?** (`dedans_game.gd`) : entraînement de l'empan visuel sur une suite de lettres affichée brièvement.
   3. **Chasse aux fantômes** (`ghost_game.gd`) : décor spatial, rover (`Rover_1.gltf`) avec l'avatar du joueur et fantômes 3D (`Ghost.gltf`), écoute de syllabes, sons et positions dans le mot.
   4. **Mots mêlés** (`wordsearch_game.gd`) : grille en carte au trésor avec l'avatar et le coffre en 3D, images-indices (`assets/images/words/<mot>.png`) et sélection des mots cachés au glissé.
   5. **Pont des castors** (`bridge_game.gd`) : complète le mot entendu avec le bon groupe de lettres sur les rondins, puis traversée du buggy 3D (`Mini_Dune_Buggy.glb`).
-  6. **Course au rythme** (`rythme`) : annoncé « Bientôt » (`"available": false` dans `scripts/data/games.gd`), reste à développer.
+  6. **Course au rythme** (`rythme_game.gd`) : route qui défile derrière le buggy, une musique par niveau, l'enfant écoute le mot (ou la phrase au niveau 3) et saute — bouton tactile ou inclinaison de la tablette — pour attraper la bonne bulle.
 - **Voix** (`scripts/autoload/speech.gd`, `scripts/logic/voice_files.gd`) : enregistrements MP3 (`assets/voix/`) joués en priorité, avec synthèse vocale du système (`DisplayServer.tts_*`, voix française cherchée au démarrage) en secours.
 - **Publicité** (`scripts/autoload/ads.gd`, `scripts/ads/ad_backend_admob.gd`, `scripts/logic/ad_rules.gd`) : avant un jeu uniquement (jamais au lancement, un jeu sur quatre au plus, 3 minutes d'écart minimum). Code et plugins (`addons/admob/`, `addons/no_ad_id/`) prêts en mode « Familles », à configurer avec les vrais identifiants ([`store/ads-setup.md`](store/ads-setup.md)) ; simulation en développement, aucune pub en release sans configuration.
 - **Identité visuelle et Play Store** : police **Fredoka** (`assets/fonts/`), icône adaptative Android (`assets/icons/`), et kit complet dans [`store/`](store/README.md) (fiches FR, politique de confidentialité + script GitHub Pages, sécurité des données, guide d'export, icône 512 × 512 et bannière 1024 × 500).
@@ -37,7 +37,7 @@ Depuis le dossier `android/` :
 godot --headless --path . --script tests/run_tests.gd
 ```
 
-Code de sortie `0` si tout passe (couvre progression, règles de publicité, correspondance des fichiers vocaux, règles de score, logique des jeux et boutique via `run_tests.gd`, `boutique_tests.gd`, `bridge_tests.gd` et `wordsearch_tests.gd`). Remplacer `godot` par le chemin de l'exécutable si besoin.
+Code de sortie `0` si tout passe (couvre progression, règles de publicité, correspondance des fichiers vocaux, règles de score, logique des jeux et boutique via `run_tests.gd`, `boutique_tests.gd`, `bridge_tests.gd`, `wordsearch_tests.gd` et `rythme_tests.gd`). Remplacer `godot` par le chemin de l'exécutable si besoin.
 
 ## Fabriquer l'APK ou l'AAB pour Android
 
@@ -63,16 +63,15 @@ android/
     data/                   games.gd (catalogue), avatars.gd, weapons.gd, ad_config.gd
     logic/                  règles pures testées (jeux, boutique, progression, score, voix, pubs)
     screens/                splash.gd, who_plays.gd, home.gd, game_host.gd, shop.gd
-    games/                  volcano_game.gd, dedans_game.gd, ghost_game.gd, wordsearch_game.gd, bridge_game.gd
+    games/                  volcano_game.gd, dedans_game.gd, ghost_game.gd, wordsearch_game.gd, bridge_game.gd, rythme_game.gd
     ui/                     composants réutilisables (ui.gd, modal.gd, adult_gate.gd, aperçus 3D…)
-  tests/                    run_tests.gd, boutique_tests.gd, bridge_tests.gd, wordsearch_tests.gd
+  tests/                    run_tests.gd, boutique_tests.gd, bridge_tests.gd, wordsearch_tests.gd, rythme_tests.gd
   assets/                   modèles 3D (glTF/GLB), voix MP3, sons, police Fredoka, images, icônes
   store/                    ressources et guides de publication Google Play Store
 ```
 
 ## À prévoir ensuite
 
-- Développer le 6e jeu : **Course au rythme** (`rythme`).
 - Ajouter les apparences de fantômes dans la boutique (prévues dans [`docs/boutique.md`](docs/boutique.md)).
 - Vérifier / compléter les images-indices des mots (`assets/images/words/<mot>.png`) si de nouveaux mots sont ajoutés.
 - Prendre les captures d'écran définitives (téléphone, tablettes 7" et 10") et publier la page de confidentialité sur GitHub Pages (`gh-pages`, voir [`store/README.md`](store/README.md)).
