@@ -12,6 +12,9 @@ Godot_v4.7.2.exe
 *.keystore
 *.jks
 
+# Aperçu local du site, fabriqué par android/store/site/build_site.py
+android/store/site/apercu/
+
 # Configuration locale
 .env
 .env.*

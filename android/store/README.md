@@ -16,8 +16,8 @@ Toutes les informations de l'éditeur sont renseignées ; la fiche (textes) est 
 
 ## Ce qui manque encore et ne peut pas être fait ici
 
-- **Les captures d'écran** : il faut au moins 2 captures de téléphone, et si possible 7 et 10 pouces
-  (paysage). À prendre dans Godot ou sur la tablette quand les jeux seront finis.
+- **Les captures d'écran** : elles sont prêtes dans `captures/` (téléphone, tablettes 7 et 10 pouces,
+  en paysage) ; reste à les téléverser dans la Play Console.
 - **Le vrai SDK publicitaire** : le code est prêt, reste à installer le plugin et à vérifier sa certification « Familles » (voir `ads-setup.md` et `data-safety.md`), ou publier d'abord sans pub.
 - **Un compte développeur Google Play** (frais uniques, vérification d'identité) : https://play.google.com/console
 - **Une adresse web publique pour la politique de confidentialité** (voir plus bas).
@@ -65,8 +65,15 @@ io.github.cedricmrt.lettresenquete
 Adresse publique à donner au Play Store : **https://cedricmrt.github.io/atelier-lecture/confidentialite.html**
 (page d'accueil du site : https://cedricmrt.github.io/atelier-lecture/).
 
-Le site est fabriqué à partir de `privacy-policy-fr.md` par `site/build_site.py` et publié par la branche `gh-pages`
-(qui ne contient que ces pages). **Mise en service, une seule fois** : sur GitHub, dépôt → *Settings* → *Pages* →
+Le site est fabriqué par `site/build_site.py`, publié par la branche `gh-pages` (qui ne contient que ces pages).
+Le script produit deux pages : `confidentialite.html`, tirée de `privacy-policy-fr.md`, et `index.html`
+(accueil : les six jeux avec leurs captures, questions fréquentes, liens vers la fiche Play Store).
+
+**Le jour de la publication sur le Play Store** : renseigner `PLAY_STORE_URL` en haut de
+`site/build_site.py` avec l'adresse de la fiche
+(`https://play.google.com/store/apps/details?id=io.github.cedricmrt.lettresenquete`), puis régénérer la branche.
+Les boutons passent d'eux-mêmes de « Bientôt sur Google Play » à « Disponible sur Google Play », et le
+bandeau orange du haut devient un lien de téléchargement. **Mise en service, une seule fois** : sur GitHub, dépôt → *Settings* → *Pages* →
 *Build and deployment* → *Source : Deploy from a branch* → *Branch : `gh-pages`*, dossier **`/ (root)`** → *Save*.
 Après 1 à 2 minutes, l'adresse ci-dessus s'ouvre (le haut de la page *Pages* affiche « Your site is live at… »).
 
