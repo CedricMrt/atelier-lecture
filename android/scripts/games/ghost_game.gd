@@ -48,9 +48,16 @@ const CAR_SIZE := 3.0
 ## Si la voiture regarde du mauvais côté (elle recule en arrivant), change cette valeur
 ## (PI / 2.0 ou -PI / 2.0). Le sens de rotation des roues s'adapte tout seul.
 const CAR_YAW := PI / 2.0
-## y : hauteur des roues. Le sol lunaire du fond commence à 85 % de la hauteur de l'écran (bande y = 925 à 1080 sur 1080) :
-## à -1.9 les roues étaient posées sur la ligne d'horizon, au bord du sol ; à -2.45 elles sont au milieu de la bande.
+## y : hauteur de départ des roues ; elle est recalculée à chaque taille d'écran (voir _apply_car_height).
+## Le fond est une image 16:9 recadrée pour remplir l'écran : sur un écran plus allongé (téléphone) elle est coupée
+## en haut et en bas, donc le sol lunaire descend, alors que la caméra 3D, elle, garde la même hauteur.
 const CAR_POS := Vector3(-5.2, -2.45, 0.0)
+## Part de la hauteur de l'image de fond où commence le sol lunaire (mesuré sur chasse_aux_fantome_background.png).
+const GROUND_TOP := 0.80
+## Où les roues se posent dans la bande de sol : 0 = ligne d'horizon, 1 = bas de l'écran.
+const WHEELS_IN_GROUND := 0.45
+## Proportions de l'image de fond (largeur / hauteur).
+const BACKGROUND_ASPECT := 1672.0 / 941.0
 ## Ombre portée sous la voiture : largeur et profondeur (en unités du monde) et opacité au centre.
 const CAR_SHADOW_SIZE := Vector2(4.4, 1.9)
 const CAR_SHADOW_ALPHA := 0.55
@@ -278,6 +285,26 @@ func _fit_stage() -> void:
 
 	_stage.scale = Vector2(factor, factor)
 	_stage.position = (size - Vector2(W, H) * factor) / 2.0
+	_apply_car_height()
+
+
+## Pose les roues dans la bande de sol de l'image, quel que soit le format de l'écran
+## (téléphone allongé, tablette 16:10...). Calcul : hauteur écran des roues -> hauteur dans le monde 3D.
+func _apply_car_height() -> void:
+	if _car == null or _camera == null or size.x <= 0.0 or size.y <= 0.0:
+		return
+
+	var shown_height := size.y
+	var top := 0.0
+
+	if size.x / size.y > BACKGROUND_ASPECT:
+		shown_height = size.x / BACKGROUND_ASPECT
+		top = (size.y - shown_height) / 2.0
+
+	var horizon := top + GROUND_TOP * shown_height
+	var wheels := clampf(horizon + WHEELS_IN_GROUND * (size.y - horizon), 0.0, size.y)
+	var units_per_pixel := 2.0 * tan(deg_to_rad(_camera.fov * 0.5)) * absf(CAM_POS.z) / size.y
+	_car.position.y = CAM_POS.y - (wheels - size.y * 0.5) * units_per_pixel
 
 
 ## Coordonnées écran -> coordonnées de la scène 2D (1280 x 720).
@@ -671,6 +698,7 @@ func _build_car() -> void:
 	_car.add_child(model)
 	_car.add_child(_make_car_shadow())
 	_build_avatar(roof)
+	_apply_car_height()
 
 
 ## Une tache sombre et floue posée à plat sous les roues : sans elle, la voiture semble flotter.
