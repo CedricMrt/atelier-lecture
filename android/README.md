@@ -54,7 +54,7 @@ android/
   project.godot
   CREDITS.md                sources et licences des modèles 3D, images, sons et polices
   addons/                   plugins Godot (admob, no_ad_id)
-  docs/                     documentation boutique et maquettes
+  docs/                     documentation (boutique, maquettes, voix et images)
   scenes/main.tscn          seule scène .tscn (le reste est construit par code)
   scripts/
     main.gd                 navigation entre écrans, accessoires d'avatar, bouton retour Android
