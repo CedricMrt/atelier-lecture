@@ -17,14 +17,14 @@ static func run(t) -> void:
 
 
 static func _test_word_tables(t) -> void:
-	t.check(Logic.LEVEL_1_WORDS.size() == 12, "rythme : 12 mots au niveau 1")
-	t.check(Logic.LEVEL_2_WORDS.size() == 7, "rythme : 7 mots au niveau 2")
-	t.check(Logic.LEVEL_3_SENTENCES.size() == 5, "rythme : 5 phrases au niveau 3")
+	t.check(Logic.LEVEL_1_WORDS.size() == 16, "rythme : 16 mots au niveau 1")
+	t.check(Logic.LEVEL_2_WORDS.size() == 10, "rythme : 10 mots au niveau 2")
+	t.check(Logic.LEVEL_3_SENTENCES.size() == 7, "rythme : 7 phrases au niveau 3")
 
 	var n1_unique := {}
 	for w in Logic.LEVEL_1_WORDS:
 		n1_unique[String(w)] = true
-	t.check(n1_unique.size() == 12, "rythme : aucun doublon au niveau 1")
+	t.check(n1_unique.size() == 16, "rythme : aucun doublon au niveau 1")
 
 	var n2_ok := true
 	for item in Logic.LEVEL_2_WORDS:
@@ -72,7 +72,7 @@ static func _test_rounds(t) -> void:
 		seen1[w] = true
 	t.check(ok1 and seen1.size() == 8, "rythme niveau 1 : 8 mots distincts du niveau 1")
 
-	# Niveau 2 : les 7 mots du niveau 2 + 1 mot du niveau 1 = 8 mots distincts avec piège orthographique.
+	# Niveau 2 : 8 mots distincts tirés des 10 mots du niveau 2, avec piège orthographique.
 	var n2_words := []
 	for item in Logic.LEVEL_2_WORDS:
 		n2_words.append(String(item["word"]))
@@ -88,7 +88,7 @@ static func _test_rounds(t) -> void:
 		seen2[w] = true
 		if n2_words.has(w):
 			has_n2_count += 1
-	t.check(ok2 and seen2.size() == 8 and has_n2_count == 7, "rythme niveau 2 : 7 mots du niveau 2 + 1 mot du niveau 1, sans doublon")
+	t.check(ok2 and seen2.size() == 8 and has_n2_count == 8, "rythme niveau 2 : 8 mots distincts du niveau 2, sans doublon")
 
 	# Niveau 3 : 3 phrases (9 bulles) dans l'ordre exact des mots de chaque phrase.
 	var r3: Array = Logic.make_rounds(3, -1, rng)

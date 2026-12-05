@@ -21,6 +21,10 @@ const LEVEL_1_WORDS := [
 	"chien",
 	"jour",
 	"école",
+	"bus",
+	"nez",
+	"pot",
+	"ski",
 ]
 
 const LEVEL_2_WORDS := [
@@ -31,6 +35,9 @@ const LEVEL_2_WORDS := [
 	{"word": "mouton", "trap": "moutton"},
 	{"word": "lapin", "trap": "lapan"},
 	{"word": "fourmi", "trap": "formi"},
+	{"word": "souris", "trap": "sauris"},
+	{"word": "salon", "trap": "salan"},
+	{"word": "marin", "trap": "maran"},
 ]
 
 ## Pièges orthographiques pour le 8e mot issu du niveau 1 lorsque le niveau 2 complète sa série.
@@ -47,6 +54,10 @@ const LEVEL_2_EXTRA_TRAPS := {
 	"chien": "chian",
 	"jour": "joure",
 	"école": "écolle",
+	"bus": "buss",
+	"nez": "nes",
+	"pot": "po",
+	"ski": "skie",
 }
 
 const LEVEL_3_SENTENCES := [
@@ -55,6 +66,8 @@ const LEVEL_3_SENTENCES := [
 	{"sentence": "le chien court", "words": ["le", "chien", "court"]},
 	{"sentence": "un jour nouveau", "words": ["un", "jour", "nouveau"]},
 	{"sentence": "l'école commence", "words": ["l'", "école", "commence"]},
+	{"sentence": "le chien dort", "words": ["le", "chien", "dort"]},
+	{"sentence": "un chat court", "words": ["un", "chat", "court"]},
 ]
 
 ## `choices` : nombre de bulles par vague. `speed` : défilement (px/s). `wave_interval` : tempo entre vagues (s).

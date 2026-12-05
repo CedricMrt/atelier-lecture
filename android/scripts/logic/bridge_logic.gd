@@ -16,6 +16,9 @@ const WORDS := [
 	{"word": "mouton", "group": "ou", "level": 1, "traps": ["an"]},
 	{"word": "lapin", "group": "in", "level": 1, "traps": ["ou"]},
 	{"word": "fourmi", "group": "ou", "level": 1, "traps": ["ai"]},
+	{"word": "souris", "group": "ou", "level": 1, "traps": ["on"]},
+	{"word": "salon", "group": "on", "level": 1, "traps": ["ou"]},
+	{"word": "marin", "group": "in", "level": 1, "traps": ["ou"]},
 	# Niveau 2 : 3 rondins, des sons proches.
 	{"word": "chanson", "group": "an", "level": 2, "traps": ["on", "in"]},
 	{"word": "courage", "group": "ou", "level": 2, "traps": ["on", "au"]},
@@ -25,6 +28,9 @@ const WORDS := [
 	{"word": "moineau", "group": "oi", "level": 2, "traps": ["ou", "ai"]},
 	{"word": "fontaine", "group": "on", "level": 2, "traps": ["an", "in"]},
 	{"word": "bouteille", "group": "ou", "level": 2, "traps": ["on", "au"]},
+	{"word": "jambon", "group": "on", "level": 2, "traps": ["an", "in"]},
+	{"word": "orange", "group": "an", "level": 2, "traps": ["on", "in"]},
+	{"word": "chapeau", "group": "au", "level": 2, "traps": ["ou", "an"]},
 	# Niveau 3 : 4 rondins, an/en, on/un/in, au/ou/oi/eu (ici l'orthographe compte).
 	{"word": "lundi", "group": "un", "level": 3, "traps": ["on", "an", "in"]},
 	{"word": "parent", "group": "en", "level": 3, "traps": ["an", "on", "in"]},
@@ -36,6 +42,9 @@ const WORDS := [
 	{"word": "chaussette", "group": "au", "level": 3, "traps": ["ou", "oi", "eu"]},
 	{"word": "couleur", "group": "ou", "level": 3, "traps": ["au", "oi", "eu"]},
 	{"word": "poisson", "group": "oi", "level": 3, "traps": ["ou", "ai", "au"]},
+	{"word": "sentier", "group": "en", "level": 3, "traps": ["an", "on", "in"]},
+	{"word": "enfant", "group": "an", "level": 3, "traps": ["en", "on", "in"]},
+	{"word": "balcon", "group": "on", "level": 3, "traps": ["an", "en", "in"]},
 ]
 
 ## `choices` : nombre de rondins par vague. `speed` : vitesse du courant (pixels par seconde).

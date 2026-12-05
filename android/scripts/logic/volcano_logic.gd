@@ -13,6 +13,10 @@ const WORDS := [
 	{"word": "mur", "level": 1},
 	{"word": "lac", "level": 1},
 	{"word": "riz", "level": 1},
+	{"word": "bus", "level": 1},
+	{"word": "nez", "level": 1},
+	{"word": "pot", "level": 1},
+	{"word": "ski", "level": 1},
 	# Niveau 2 : 4 lettres
 	{"word": "lune", "level": 2},
 	{"word": "robe", "level": 2},
@@ -22,6 +26,10 @@ const WORDS := [
 	{"word": "kiwi", "level": 2},
 	{"word": "lama", "level": 2},
 	{"word": "sofa", "level": 2},
+	{"word": "vélo", "level": 2},
+	{"word": "rose", "level": 2},
+	{"word": "cage", "level": 2},
+	{"word": "bébé", "level": 2},
 	# Niveau 3 : 5 lettres
 	{"word": "lapin", "level": 3},
 	{"word": "radio", "level": 3},
@@ -32,6 +40,10 @@ const WORDS := [
 	{"word": "tigre", "level": 3},
 	{"word": "zèbre", "level": 3},
 	{"word": "pizza", "level": 3},
+	{"word": "sapin", "level": 3},
+	{"word": "tapis", "level": 3},
+	{"word": "livre", "level": 3},
+	{"word": "avion", "level": 3},
 ]
 
 # Lettres qui se ressemblent par la forme ou par le son : ce sont les pièges.
