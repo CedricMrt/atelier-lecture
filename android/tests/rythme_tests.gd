@@ -241,4 +241,4 @@ static func _report_voices() -> void:
 	if missing.is_empty():
 		print("ok     : rythme : tous les mots et phrases ont leur MP3")
 	else:
-		print("info   : rythme : %d mot(s) en synthèse vocale (%s)" % [missing.size(), ", ".join(PackedStringArray(missing))])
+		print("à faire : rythme : %d texte(s) sans MP3, lus par la synthèse : %s" % [missing.size(), ", ".join(PackedStringArray(missing))])
