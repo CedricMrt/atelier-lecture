@@ -3,7 +3,7 @@
 Usage (depuis la racine du dépôt) :
     python3 android/store/site/build_site.py SORTIE
 
-SORTIE reçoit : index.html, confidentialite.html, logo.png, .nojekyll
+SORTIE reçoit : index.html, confidentialite.html, logo.png, .nojekyll, google*.html (vérification Google)
 Nécessite le module Python « markdown » (pip install markdown).
 """
 import html
@@ -101,4 +101,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "confidentialite.html").write_text(privacy, encoding="utf-8")
 (OUT / ".nojekyll").write_text("", encoding="utf-8")
 shutil.copyfile(ANDROID / "assets/images/logo_appli-removebg.png", OUT / "logo.png")
+# Fichiers de vérification de propriété demandés par Google (Play Console, Search Console) : copiés tels quels.
+for verification in Path(__file__).parent.glob("google*.html"):
+    shutil.copyfile(verification, OUT / verification.name)
 print("Site écrit dans", OUT)
