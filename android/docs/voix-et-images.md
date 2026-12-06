@@ -27,7 +27,7 @@ tout est là. L'appli, elle, retombe sur la synthèse vocale du système tant qu
 **Attention aux accents** : un fichier doit être en Unicode composé (`bébé.mp3` avec le « é » d'un seul
 bloc, ce que produit l'explorateur Windows). Un nom décomposé (copié depuis un Mac) ne serait pas
 retrouvé par la recherche de l'appli, qui réduit les textes à des lettres et des espaces.
-## Images-indices des mots (reste à faire)
+## Images-indices des mots (faites)
 
 Deux jeux affichent l'image du mot quand `assets/images/words/<mot>.png` existe :
 
