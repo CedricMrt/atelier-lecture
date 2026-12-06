@@ -54,6 +54,20 @@ Projet → Exporter → Ajouter… → **Android**. Réglages à vérifier :
 selon la politique de confidentialité (section 3). Le fichier `export_presets.cfg` n'est pas versionné
 (il peut contenir des mots de passe) ; l'icône monochrome (Android 13+) est facultative.
 
+## 3 bis. Alléger l'AAB (plugin « Export allégé »)
+
+Les packs 3D complets pèsent près de 260 Mo ; l'appli n'en utilise qu'environ 37 Mo. Le plugin `addons/slim_export/`
+(activé dans *Projet → Réglages du projet → Plugins*, comme « Sans AD_ID ») n'exporte, dans ces packs, que les fichiers de
+`addons/slim_export/keep_assets.txt`. Le projet garde tous ses fichiers : seul l'export est allégé.
+
+- Réglage du préréglage d'export : *Resources* → « Exporter toutes les ressources du projet » (le plugin fait le tri).
+- Après l'export, la console de Godot affiche : `Export allégé : N fichiers de packs gardés, M ignorés.`
+- **Si on ajoute un modèle 3D d'un pack** : relancer `python3 store/make_export_keep_list.py` (depuis `android/`), puis commiter
+  `keep_assets.txt`. Le test `tests/export_tests.gd` échoue si un modèle cité dans le code manque à la liste.
+- Contrôle : l'AAB doit peser quelques dizaines de Mo (voix, images et polices comprises). S'il dépasse 150 Mo, le plugin n'est
+  pas actif : vérifier la case dans les Plugins.
+- Contrôle avant d'envoyer : installer l'APK allégé et jouer **chaque jeu une fois** (décors, personnages, boutique).
+
 ## 4. Exporter et tester
 
 1. Projet → Exporter → préréglage Android → décocher *Export With Debug* → **Exporter le projet** → `lettres-en-quete.aab`.

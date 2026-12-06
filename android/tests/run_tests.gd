@@ -13,6 +13,7 @@ const BoutiqueTests = preload("res://tests/boutique_tests.gd")
 const WordsearchTests = preload("res://tests/wordsearch_tests.gd")
 const BridgeTests = preload("res://tests/bridge_tests.gd")
 const RythmeTests = preload("res://tests/rythme_tests.gd")
+const ExportTests = preload("res://tests/export_tests.gd")
 
 var failures := 0
 
@@ -37,6 +38,7 @@ func _init() -> void:
 	WordsearchTests.run(self)
 	BridgeTests.run(self)
 	RythmeTests.run(self)
+	ExportTests.run(self)
 
 	print("")
 	print("%d échec(s)" % failures)
