@@ -34,9 +34,10 @@ SITE_URL = "https://cedricmrt.github.io/atelier-lecture/"
 # Exemple : "https://play.google.com/store/apps/details?id=io.github.cedricmrt.lettresenquete"
 PLAY_STORE_URL = ""
 
-# Lien de soutien (Ko-fi, Liberapay, GitHub Sponsors, PayPal.me…) : le bloc « Soutenir le projet »
-# n'apparaît sur le site que lorsque cette adresse est renseignée. Laisser vide en attendant.
-DONATION_URL = ""
+# Lien de soutien (Liberapay) : le bloc « Soutenir le projet » n'apparaît sur le site que lorsque
+# cette adresse est renseignée. Le widget JavaScript de Liberapay n'est volontairement pas utilisé :
+# le site n'appelle aucun service extérieur. Laisser vide pour masquer le bloc.
+DONATION_URL = "https://liberapay.com/11zerocool/donate"
 
 META_DESC = "Six jeux de lecture pour les enfants de 5 à 8 ans : écouter les sons, repérer les lettres, construire des mots. Sans compte, sans achat intégré."
 
