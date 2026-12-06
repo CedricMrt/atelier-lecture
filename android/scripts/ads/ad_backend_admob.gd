@@ -146,7 +146,9 @@ func _on_failed(error = null) -> void:
 	_loading = false
 	_interstitial = null
 	_next_try_at = Time.get_ticks_msec() + RETRY_MS
-	print("Ads : échec du chargement (", error, "). Nouvel essai dans ", RETRY_MS / 1000, " s.")
+	var code: Variant = error.get("code") if error is Object else null
+	var message: Variant = error.get("message") if error is Object else null
+	print("Ads : échec du chargement (code ", code, " — ", message, "). Nouvel essai dans ", RETRY_MS / 1000, " s.")
 
 
 func _discard() -> void:

@@ -39,8 +39,14 @@ puis ajouter la pub dans une mise à jour quand le point est clair. Le code gèr
 ### 2. Installer le plugin dans Godot
 1. Godot → onglet **AssetLib** → chercher « AdMob » (Poing Studios) → Télécharger → Installer (tout cocher).
 2. *Projet → Réglages du projet → Plugins* : cocher **Activer** pour le plugin.
-3. *Projet → Réglages du projet → Admob → General → Android* : cocher **Enabled** et coller l'**ID de l'appli** (celui avec `~`).
-   Pour les essais, tu peux garder l'ID d'appli de test de Google : `ca-app-pub-3940256099942544~3347511713`.
+3. *Projet → Réglages du projet → Admob → General → Android* : cocher **Enabled** et coller l'**ID de l'appli**
+   (celui avec `~`), le même que `APP_ID` dans `scripts/data/ad_config.gd` : c'est lui que le SDK Android lit
+   dans le manifeste.
+   ⚠️ Champ vide = le plugin met **son ID d'exemple** (`ca-app-pub-3940256099942544~3347511713`). Le SDK démarre,
+   mais AdMob refuse ensuite toutes les demandes : aucune pub ne s'affiche, sans message d'erreur visible. Le test
+   « l'ID d'appli du projet est celui d'ad_config.gd » (`tests/run_tests.gd`) attrape cet oubli.
+   L'ID d'appli de test de Google ne va qu'avec une **unité de test** (`TEST_INTERSTITIAL_ANDROID`, utilisée
+   automatiquement par les exports avec debug) : on ne mélange jamais un ID d'appli de test avec sa propre unité.
 4. *Projet → Installer un modèle de compilation Android* (une fois), puis dans le préréglage d'export Android :
    cocher **Use Gradle Build**.
 5. Valider les nouveaux fichiers créés par Godot (`.uid`, `.import`) avec Git, sauf `export_presets.cfg` et `android/android/build/` (ignorés).

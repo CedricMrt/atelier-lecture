@@ -5,6 +5,7 @@ extends SceneTree
 
 const Progression = preload("res://scripts/logic/progression.gd")
 const AdRules = preload("res://scripts/logic/ad_rules.gd")
+const AdConfig = preload("res://scripts/data/ad_config.gd")
 const Logic = preload("res://scripts/logic/volcano_logic.gd")
 const VoiceFiles = preload("res://scripts/logic/voice_files.gd")
 const ScoreRules = preload("res://scripts/logic/score_rules.gd")
@@ -82,6 +83,12 @@ func test_ad_rules() -> void:
 
 	var later := AdRules.decide(state, 10 * 60 * 1000 + 4 * 60 * 1000)
 	check(later["show"], "une pub revient après 3 minutes")
+
+	# L'ID d'application AdMob du projet est celui que le SDK Android lit dans le manifeste : s'il
+	# garde la valeur d'exemple du plugin, AdMob refuse toutes les demandes de pub (sans erreur visible).
+	var app_id := str(ProjectSettings.get_setting("admob/general/android/app_id", ""))
+	check(app_id == AdConfig.APP_ID, "ads : l'ID d'appli du projet est celui d'ad_config.gd (%s)" % app_id)
+	check(not app_id.begins_with("ca-app-pub-3940256099942544"), "ads : ce n'est pas l'ID d'exemple du plugin AdMob")
 
 
 func test_volcano() -> void:
