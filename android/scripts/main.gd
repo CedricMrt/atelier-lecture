@@ -8,6 +8,7 @@ const WhoPlays = preload("res://scripts/screens/who_plays.gd")
 const Home = preload("res://scripts/screens/home.gd")
 const GameHost = preload("res://scripts/screens/game_host.gd")
 const ShopScreen = preload("res://scripts/screens/shop.gd")
+const SupportScreen = preload("res://scripts/screens/support.gd")
 const Outfit = preload("res://scripts/logic/avatar_outfit.gd")
 const Avatars = preload("res://scripts/data/avatars.gd")
 
@@ -91,12 +92,20 @@ func _show_home(profile_id: String) -> void:
 	screen.play.connect(_show_game.bind(profile_id))
 	screen.change_player.connect(_show_who_plays)
 	screen.open_shop.connect(_show_shop.bind(profile_id))
+	screen.open_support.connect(_show_support.bind(profile_id))
 	_show(screen)
 
 
 func _show_shop(profile_id: String) -> void:
 	var screen := ShopScreen.new()
 	screen.setup(profile_id)
+	screen.closed.connect(_show_home.bind(profile_id))
+	_show(screen)
+
+
+## Pourboire : écran ouvert après la question d'adulte posée par l'accueil.
+func _show_support(profile_id: String) -> void:
+	var screen := SupportScreen.new()
 	screen.closed.connect(_show_home.bind(profile_id))
 	_show(screen)
 

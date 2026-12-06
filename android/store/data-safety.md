@@ -15,6 +15,10 @@ Les réponses doivent **correspondre exactement** à la politique de confidentia
 Les prénoms, avatars et niveaux sont enregistrés **sur l'appareil seulement** et ne sont envoyés à personne :
 Google ne les considère pas comme « collectés » (la collecte = envoi hors de l'appareil).
 
+**Le pourboire facultatif** ne change rien à ces réponses : le paiement est traité par Google Play, l'application
+ne reçoit qu'une confirmation d'achat (aucune donnée bancaire, aucun montant, aucun identifiant d'acheteur).
+Dans la fiche Play Store, penser à déclarer **« Achats intégrés : oui »** (Contenu de l'appli → Achats intégrés).
+
 ## Quand le SDK publicitaire sera branché (AdMob en mode enfants)
 
 Le code de branchement existe déjà (voir `ads-setup.md`) ; ces réponses valent dès qu'une version **avec** pub est publiée.

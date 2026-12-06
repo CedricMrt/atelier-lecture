@@ -1,6 +1,6 @@
 # Politique de confidentialité : Lettres en Quête
 
-*Dernière mise à jour : 23 novembre 2026*
+*Dernière mise à jour : 6 décembre 2026*
 
 <!-- Note pour l'éditeur (n'apparaît pas sur la page publique) :
 Ce texte décrit l'appli AVEC publicités « Familles ». Si tu publies d'abord sans publicité, supprime la section 4.
@@ -18,7 +18,21 @@ Contact pour toute question sur la vie privée : **atelierlecture11@gmail.com**.
 - Elle ne demande **aucun compte**, aucun e-mail, aucun mot de passe.
 - Elle ne demande **aucune autorisation** sensible : pas de localisation, pas de contacts, pas de micro, pas de caméra, pas de photos.
 - Elle n'envoie **aucune donnée personnelle** à l'éditeur : l'éditeur n'a pas de serveur qui reçoit les données des enfants.
-- Elle ne contient aucun achat intégré.
+- Elle ne contient **aucun achat pour jouer** : rien à débloquer, aucun contenu réservé. Un **pourboire
+  facultatif** existe pour soutenir le projet (voir ci-dessous) : il ne donne accès à rien de plus.
+
+### Le pourboire facultatif
+
+Une version de l'application propose un bouton discret « Soutenir le projet », **réservé aux adultes** :
+il faut d'abord répondre à une question de calcul pour y accéder. Le don est **libre et facultatif**,
+répétable, et ne débloque aucun contenu.
+
+Le paiement est entièrement traité par **Google Play** : l'application ne demande aucune coordonnée
+bancaire, ne reçoit aucune information de paiement et n'enregistre rien. Elle apprend seulement, de
+Google, qu'un don a été effectué (une confirmation, sans montant). Google applique sa propre politique
+de confidentialité à cette transaction, comme pour tout achat sur le Play Store.
+
+Sans don, l'application fonctionne exactement de la même façon.
 
 ## 3. Ce qui est enregistré, et où
 
