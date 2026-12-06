@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dfq270kisuu74"
+path="res://.godot/imported/Génial, c'est ça.mp3-7bd840ca526be5b5b00e89f3844009d3.mp3str"
+
+[deps]
+
+source_file="res://assets/voix/Génial, c'est ça.mp3"
+dest_files=["res://.godot/imported/Génial, c'est ça.mp3-7bd840ca526be5b5b00e89f3844009d3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

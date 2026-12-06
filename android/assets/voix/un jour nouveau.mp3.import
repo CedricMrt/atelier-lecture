@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b6x4pg1wicn27"
+path="res://.godot/imported/un jour nouveau.mp3-c9c5c396b7f7134ec11bbc0822403a88.mp3str"
+
+[deps]
+
+source_file="res://assets/voix/un jour nouveau.mp3"
+dest_files=["res://.godot/imported/un jour nouveau.mp3-c9c5c396b7f7134ec11bbc0822403a88.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

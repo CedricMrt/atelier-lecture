@@ -1,0 +1,22 @@
+# Dépendances JavaScript (le projet n'en a plus ; évite de versionner un node_modules oublié)
+node_modules/
+
+# Godot (android/)
+android/.godot/
+android/.import/
+android/export_presets.cfg
+android/android/build/
+Godot_v4.7.2.exe
+
+# Clés de signature Android : ne jamais les versionner
+*.keystore
+*.jks
+
+# Aperçu local du site, fabriqué par android/store/site/build_site.py
+android/store/site/apercu/
+
+# Configuration locale
+.env
+.env.*
+*.apk
+*.aab

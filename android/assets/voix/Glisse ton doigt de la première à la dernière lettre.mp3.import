@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dkuqdj25l12kn"
+path="res://.godot/imported/Glisse ton doigt de la première à la dernière lettre.mp3-e908372c2b431bb258769b539ae4e0b2.mp3str"
+
+[deps]
+
+source_file="res://assets/voix/Glisse ton doigt de la première à la dernière lettre.mp3"
+dest_files=["res://.godot/imported/Glisse ton doigt de la première à la dernière lettre.mp3-e908372c2b431bb258769b539ae4e0b2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
