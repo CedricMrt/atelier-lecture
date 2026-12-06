@@ -68,6 +68,17 @@ Les packs 3D complets pèsent près de 260 Mo ; l'appli n'en utilise qu'environ 
   pas actif : vérifier la case dans les Plugins.
 - Contrôle avant d'envoyer : installer l'APK allégé et jouer **chaque jeu une fois** (décors, personnages, boutique).
 
+### Le buggy, allégé à part
+
+Le modèle du buggy (`assets/buggy/Mini_Dune_Buggy.glb`) pesait à lui seul 37 Mo dans l'AAB : 138 textures
+embarquées, dont 28 en 2048 px, pour un véhicule affiché sur ~235 pixels de large. Il a été réécrit avec des
+textures en 256 px par `store/allege_glb.py` : 18,4 → 3,9 Mo pour le fichier, 33 → 6 Mo pour ses ressources
+importées (scène, textures). Ce gain joue aussi sur les performances : le téléphone n'a plus 200 Mo de textures
+à charger au moment où le buggy apparaît en début de partie.
+
+Si le modèle d'origine est un jour retéléchargé, relancer `python3 store/allege_glb.py` (voir l'en-tête du
+script), sinon l'AAB regonflera de 30 Mo.
+
 ## 4. Exporter et tester
 
 1. Projet → Exporter → préréglage Android → décocher *Export With Debug* → **Exporter le projet** → `lettres-en-quete.aab`.
