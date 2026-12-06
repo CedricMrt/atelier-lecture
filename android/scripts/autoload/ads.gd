@@ -49,6 +49,7 @@ func show_before_game(parent: Control) -> void:
 	var previous := _state
 	var decision: Dictionary = AdRules.decide(_state, Time.get_ticks_msec())
 	_state = decision["next"]
+	print("Ads : %d partie(s) depuis la dernière pub, pub due : %s" % [int(_state["games_since_ad"]), str(decision["show"])])
 
 	if not decision["show"]:
 		return

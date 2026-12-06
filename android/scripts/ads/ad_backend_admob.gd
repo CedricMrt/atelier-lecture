@@ -68,6 +68,7 @@ func _on_sdk_initialized() -> void:
 		return
 
 	_initialized = true
+	print("Ads : SDK prêt.")
 	_load()
 
 
@@ -138,12 +139,14 @@ func _on_loaded(ad: Object) -> void:
 	_loading = false
 	_interstitial = ad
 	_loaded_at = Time.get_ticks_msec()
+	print("Ads : pub chargée.")
 
 
-func _on_failed(_error = null) -> void:
+func _on_failed(error = null) -> void:
 	_loading = false
 	_interstitial = null
 	_next_try_at = Time.get_ticks_msec() + RETRY_MS
+	print("Ads : échec du chargement (", error, "). Nouvel essai dans ", RETRY_MS / 1000, " s.")
 
 
 func _discard() -> void:
