@@ -73,7 +73,8 @@ android/
 
 ## À prévoir ensuite
 
+- **Test fermé Play Store** : 12 testeurs inscrits pendant 14 jours, puis demande d'accès à la production (voir [`store/README.md`](store/README.md)).
+- **Créer le produit intégré `soutenir`** (1,99 €, consommable) dans la Play Console, puis tester un achat réel depuis la piste de test interne.
+- Tester la sauvegarde et la restauration Android (`user://profiles.json`) sur une vraie tablette.
 - Ajouter les apparences de fantômes dans la boutique (prévues dans [`docs/boutique.md`](docs/boutique.md)).
-- Vérifier / compléter les images-indices des mots (`assets/images/words/<mot>.png`) si de nouveaux mots sont ajoutés.
-- Prendre les captures d'écran définitives (téléphone, tablettes 7" et 10") et publier la page de confidentialité sur GitHub Pages (`gh-pages`, voir [`store/README.md`](store/README.md)).
-- Renseigner les identifiants AdMob définitifs (ou publier sans pub dans un premier temps) et tester la sauvegarde/restauration Android (`user://profiles.json`) sur tablette.
+- Compléter les images-indices quand de nouveaux mots sont ajoutés (voir [`docs/voix-et-images.md`](docs/voix-et-images.md)).
