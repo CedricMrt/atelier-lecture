@@ -13,6 +13,10 @@ const MAX_AGE_MS := 50 * 60 * 1000
 const RETRY_MS := 30 * 1000
 
 var _started := false
+## Le SDK Android lève une exception fatale (« MobileAds.initialize must be called before using the
+## Google Mobile Ads SDK ») si on lui demande une pub avant la fin de son initialisation, et l'appli
+## se ferme. On ne charge donc RIEN tant que le SDK n'a pas répondu.
+var _initialized := false
 var _interstitial: Object = null
 var _loading := false
 var _loaded_at := 0
@@ -47,11 +51,30 @@ func start() -> void:
 		push_warning("Ads : « RequestConfiguration » introuvable : le mode enfants n'a PAS pu être activé, pas de pub.")
 		return
 
-	_static_call("MobileAds", "initialize", [])
+	var listener: Variant = _new("OnInitializationCompleteListener")
+
+	if listener == null:
+		push_warning("Ads : « OnInitializationCompleteListener » introuvable : pas de pub.")
+		return
+
+	listener.on_initialization_complete = func(_status) -> void: _on_sdk_initialized()
+	_static_call("MobileAds", "initialize", [listener])
+
+
+## Appelé par le SDK quand il est prêt (réseau, adaptateurs). C'est seulement à partir d'ici que
+## charger une pub ne fait pas planter l'appli.
+func _on_sdk_initialized() -> void:
+	if _initialized:
+		return
+
+	_initialized = true
 	_load()
 
 
 func is_ready() -> bool:
+	if not _initialized:
+		return false
+
 	if _interstitial != null and Time.get_ticks_msec() - _loaded_at > MAX_AGE_MS:
 		_discard()
 
@@ -90,7 +113,7 @@ func _finish(ad: Object) -> void:
 
 
 func _load() -> void:
-	if _loading or _interstitial != null:
+	if not _initialized or _loading or _interstitial != null:
 		return
 
 	if Time.get_ticks_msec() < _next_try_at:

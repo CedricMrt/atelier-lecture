@@ -57,11 +57,17 @@ res://assets/KayKit_Adventurers_2.0_FREE/Assets/gltf/sword_2handed_color.gltf
 res://assets/KayKit_Adventurers_2.0_FREE/Assets/gltf/wand.bin
 res://assets/KayKit_Adventurers_2.0_FREE/Assets/gltf/wand.gltf
 res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Barbarian.glb
+res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Barbarian_barbarian_texture.png
 res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Knight.glb
+res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Knight_knight_texture.png
 res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Mage.glb
+res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Mage_mage_texture.png
 res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Ranger.glb
+res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Ranger_ranger_texture.png
 res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Rogue.glb
 res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Rogue_Hooded.glb
+res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Rogue_Hooded_rogue_texture.png
+res://assets/KayKit_Adventurers_2.0_FREE/Characters/gltf/Rogue_rogue_texture.png
 res://assets/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_General.glb
 res://assets/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_MovementBasic.glb
 res://assets/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_Simulation.glb
@@ -108,18 +114,169 @@ res://assets/KayKit_Skeletons_1.1_FREE/assets/gltf/Skeleton_Staff.bin
 res://assets/KayKit_Skeletons_1.1_FREE/assets/gltf/Skeleton_Staff.gltf
 res://assets/KayKit_Skeletons_1.1_FREE/assets/gltf/skeleton_texture.png
 res://assets/KayKit_Skeletons_1.1_FREE/characters/gltf/Skeleton_Mage.glb
+res://assets/KayKit_Skeletons_1.1_FREE/characters/gltf/Skeleton_Mage_skeleton_texture.png
 res://assets/KayKit_Skeletons_1.1_FREE/characters/gltf/Skeleton_Minion.glb
+res://assets/KayKit_Skeletons_1.1_FREE/characters/gltf/Skeleton_Minion_skeleton_texture.png
 res://assets/KayKit_Skeletons_1.1_FREE/characters/gltf/Skeleton_Rogue.glb
+res://assets/KayKit_Skeletons_1.1_FREE/characters/gltf/Skeleton_Rogue_skeleton_texture.png
 res://assets/KayKit_Skeletons_1.1_FREE/characters/gltf/Skeleton_Warrior.glb
+res://assets/KayKit_Skeletons_1.1_FREE/characters/gltf/Skeleton_Warrior_skeleton_texture.png
 res://assets/Pirate Kit - Nov 2023/glTF/Characters_Anne.gltf
+res://assets/Pirate Kit - Nov 2023/glTF/Characters_Anne_Atlas_Pirate.png
 res://assets/Pirate Kit - Nov 2023/glTF/Characters_Captain_Barbarossa.gltf
+res://assets/Pirate Kit - Nov 2023/glTF/Characters_Captain_Barbarossa_Atlas_Pirate.png
 res://assets/Pirate Kit - Nov 2023/glTF/Characters_Henry.gltf
+res://assets/Pirate Kit - Nov 2023/glTF/Characters_Henry_Atlas_Pirate.png
 res://assets/Pirate Kit - Nov 2023/glTF/Characters_Mako.gltf
+res://assets/Pirate Kit - Nov 2023/glTF/Characters_Mako_Atlas_Pirate.png
 res://assets/Pirate Kit - Nov 2023/glTF/Prop_Chest_Closed.gltf
+res://assets/Pirate Kit - Nov 2023/glTF/Prop_Chest_Closed_Atlas_Pirate.png
 res://assets/Pirate Kit - Nov 2023/glTF/Prop_Chest_Gold.gltf
+res://assets/Pirate Kit - Nov 2023/glTF/Prop_Chest_Gold_Atlas_Pirate.png
 res://assets/Ultimate Monsters/Flying/glTF/Ghost.gltf
+res://assets/Ultimate Monsters/Flying/glTF/Ghost_Atlas_Monsters.png
+res://assets/Ultimate Monsters/Flying/glTF/Ghost_Skull_Atlas_Monsters.png
 res://assets/Ultimate Space Kit - March 2023/Vehicles/GLTF/Rover_1.gltf
+res://assets/Ultimate Space Kit - March 2023/Vehicles/GLTF/Rover_1_Atlas.png
 res://assets/buggy/Mini_Dune_Buggy.glb
+res://assets/buggy/Mini_Dune_Buggy_0.png
+res://assets/buggy/Mini_Dune_Buggy_1.png
+res://assets/buggy/Mini_Dune_Buggy_10.png
+res://assets/buggy/Mini_Dune_Buggy_100.png
+res://assets/buggy/Mini_Dune_Buggy_101.png
+res://assets/buggy/Mini_Dune_Buggy_102.png
+res://assets/buggy/Mini_Dune_Buggy_103.png
+res://assets/buggy/Mini_Dune_Buggy_104.png
+res://assets/buggy/Mini_Dune_Buggy_105.png
+res://assets/buggy/Mini_Dune_Buggy_106.png
+res://assets/buggy/Mini_Dune_Buggy_107.png
+res://assets/buggy/Mini_Dune_Buggy_108.png
+res://assets/buggy/Mini_Dune_Buggy_109.png
+res://assets/buggy/Mini_Dune_Buggy_11.png
+res://assets/buggy/Mini_Dune_Buggy_110.png
+res://assets/buggy/Mini_Dune_Buggy_111.png
+res://assets/buggy/Mini_Dune_Buggy_112.png
+res://assets/buggy/Mini_Dune_Buggy_113.png
+res://assets/buggy/Mini_Dune_Buggy_114.png
+res://assets/buggy/Mini_Dune_Buggy_115.png
+res://assets/buggy/Mini_Dune_Buggy_116.png
+res://assets/buggy/Mini_Dune_Buggy_117.png
+res://assets/buggy/Mini_Dune_Buggy_118.png
+res://assets/buggy/Mini_Dune_Buggy_119.png
+res://assets/buggy/Mini_Dune_Buggy_12.png
+res://assets/buggy/Mini_Dune_Buggy_120.png
+res://assets/buggy/Mini_Dune_Buggy_121.png
+res://assets/buggy/Mini_Dune_Buggy_122.png
+res://assets/buggy/Mini_Dune_Buggy_123.png
+res://assets/buggy/Mini_Dune_Buggy_124.png
+res://assets/buggy/Mini_Dune_Buggy_125.png
+res://assets/buggy/Mini_Dune_Buggy_126.png
+res://assets/buggy/Mini_Dune_Buggy_127.png
+res://assets/buggy/Mini_Dune_Buggy_128.png
+res://assets/buggy/Mini_Dune_Buggy_129.png
+res://assets/buggy/Mini_Dune_Buggy_13.png
+res://assets/buggy/Mini_Dune_Buggy_130.png
+res://assets/buggy/Mini_Dune_Buggy_131.png
+res://assets/buggy/Mini_Dune_Buggy_132.png
+res://assets/buggy/Mini_Dune_Buggy_133.png
+res://assets/buggy/Mini_Dune_Buggy_134.png
+res://assets/buggy/Mini_Dune_Buggy_135.png
+res://assets/buggy/Mini_Dune_Buggy_136.png
+res://assets/buggy/Mini_Dune_Buggy_137.png
+res://assets/buggy/Mini_Dune_Buggy_14.png
+res://assets/buggy/Mini_Dune_Buggy_15.png
+res://assets/buggy/Mini_Dune_Buggy_16.png
+res://assets/buggy/Mini_Dune_Buggy_17.png
+res://assets/buggy/Mini_Dune_Buggy_18.png
+res://assets/buggy/Mini_Dune_Buggy_19.png
+res://assets/buggy/Mini_Dune_Buggy_2.png
+res://assets/buggy/Mini_Dune_Buggy_20.png
+res://assets/buggy/Mini_Dune_Buggy_21.png
+res://assets/buggy/Mini_Dune_Buggy_22.png
+res://assets/buggy/Mini_Dune_Buggy_23.png
+res://assets/buggy/Mini_Dune_Buggy_24.png
+res://assets/buggy/Mini_Dune_Buggy_25.png
+res://assets/buggy/Mini_Dune_Buggy_26.png
+res://assets/buggy/Mini_Dune_Buggy_27.png
+res://assets/buggy/Mini_Dune_Buggy_28.png
+res://assets/buggy/Mini_Dune_Buggy_29.png
+res://assets/buggy/Mini_Dune_Buggy_3.png
+res://assets/buggy/Mini_Dune_Buggy_30.png
+res://assets/buggy/Mini_Dune_Buggy_31.png
+res://assets/buggy/Mini_Dune_Buggy_32.png
+res://assets/buggy/Mini_Dune_Buggy_33.png
+res://assets/buggy/Mini_Dune_Buggy_34.png
+res://assets/buggy/Mini_Dune_Buggy_35.png
+res://assets/buggy/Mini_Dune_Buggy_36.png
+res://assets/buggy/Mini_Dune_Buggy_37.png
+res://assets/buggy/Mini_Dune_Buggy_38.png
+res://assets/buggy/Mini_Dune_Buggy_39.png
+res://assets/buggy/Mini_Dune_Buggy_4.png
+res://assets/buggy/Mini_Dune_Buggy_40.png
+res://assets/buggy/Mini_Dune_Buggy_41.png
+res://assets/buggy/Mini_Dune_Buggy_42.png
+res://assets/buggy/Mini_Dune_Buggy_43.png
+res://assets/buggy/Mini_Dune_Buggy_44.png
+res://assets/buggy/Mini_Dune_Buggy_45.png
+res://assets/buggy/Mini_Dune_Buggy_46.png
+res://assets/buggy/Mini_Dune_Buggy_47.png
+res://assets/buggy/Mini_Dune_Buggy_48.png
+res://assets/buggy/Mini_Dune_Buggy_49.png
+res://assets/buggy/Mini_Dune_Buggy_5.png
+res://assets/buggy/Mini_Dune_Buggy_50.png
+res://assets/buggy/Mini_Dune_Buggy_51.png
+res://assets/buggy/Mini_Dune_Buggy_52.png
+res://assets/buggy/Mini_Dune_Buggy_53.png
+res://assets/buggy/Mini_Dune_Buggy_54.png
+res://assets/buggy/Mini_Dune_Buggy_55.png
+res://assets/buggy/Mini_Dune_Buggy_56.png
+res://assets/buggy/Mini_Dune_Buggy_57.png
+res://assets/buggy/Mini_Dune_Buggy_58.png
+res://assets/buggy/Mini_Dune_Buggy_59.png
+res://assets/buggy/Mini_Dune_Buggy_6.png
+res://assets/buggy/Mini_Dune_Buggy_60.png
+res://assets/buggy/Mini_Dune_Buggy_61.png
+res://assets/buggy/Mini_Dune_Buggy_62.png
+res://assets/buggy/Mini_Dune_Buggy_63.png
+res://assets/buggy/Mini_Dune_Buggy_64.png
+res://assets/buggy/Mini_Dune_Buggy_65.png
+res://assets/buggy/Mini_Dune_Buggy_66.png
+res://assets/buggy/Mini_Dune_Buggy_67.png
+res://assets/buggy/Mini_Dune_Buggy_68.png
+res://assets/buggy/Mini_Dune_Buggy_69.png
+res://assets/buggy/Mini_Dune_Buggy_7.png
+res://assets/buggy/Mini_Dune_Buggy_70.png
+res://assets/buggy/Mini_Dune_Buggy_71.png
+res://assets/buggy/Mini_Dune_Buggy_72.png
+res://assets/buggy/Mini_Dune_Buggy_73.png
+res://assets/buggy/Mini_Dune_Buggy_74.png
+res://assets/buggy/Mini_Dune_Buggy_75.png
+res://assets/buggy/Mini_Dune_Buggy_76.png
+res://assets/buggy/Mini_Dune_Buggy_77.png
+res://assets/buggy/Mini_Dune_Buggy_78.png
+res://assets/buggy/Mini_Dune_Buggy_79.png
+res://assets/buggy/Mini_Dune_Buggy_8.png
+res://assets/buggy/Mini_Dune_Buggy_80.png
+res://assets/buggy/Mini_Dune_Buggy_81.png
+res://assets/buggy/Mini_Dune_Buggy_82.png
+res://assets/buggy/Mini_Dune_Buggy_83.png
+res://assets/buggy/Mini_Dune_Buggy_84.png
+res://assets/buggy/Mini_Dune_Buggy_85.png
+res://assets/buggy/Mini_Dune_Buggy_86.png
+res://assets/buggy/Mini_Dune_Buggy_87.png
+res://assets/buggy/Mini_Dune_Buggy_88.png
+res://assets/buggy/Mini_Dune_Buggy_89.png
+res://assets/buggy/Mini_Dune_Buggy_9.png
+res://assets/buggy/Mini_Dune_Buggy_90.png
+res://assets/buggy/Mini_Dune_Buggy_91.png
+res://assets/buggy/Mini_Dune_Buggy_92.png
+res://assets/buggy/Mini_Dune_Buggy_93.png
+res://assets/buggy/Mini_Dune_Buggy_94.png
+res://assets/buggy/Mini_Dune_Buggy_95.png
+res://assets/buggy/Mini_Dune_Buggy_96.png
+res://assets/buggy/Mini_Dune_Buggy_97.png
+res://assets/buggy/Mini_Dune_Buggy_98.png
+res://assets/buggy/Mini_Dune_Buggy_99.png
 res://assets/stylized_Nature_kit/glTF/PathRocks_Diffuse.png
 res://assets/stylized_Nature_kit/glTF/RockPath_Square_Wide.bin
 res://assets/stylized_Nature_kit/glTF/RockPath_Square_Wide.gltf

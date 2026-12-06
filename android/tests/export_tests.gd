@@ -16,6 +16,7 @@ static func run(t) -> void:
 	t.check(_all_exist(keep), "export allégé : tous les fichiers de la liste existent")
 	t.check(_missing_models(Avatars.LIST + Avatars.PAID, keep).is_empty(), "export allégé : tous les avatars sont gardés")
 	t.check(_missing_literals(keep).is_empty(), "export allégé : tous les modèles cités en toutes lettres sont gardés")
+	t.check(_missing_companions(keep).is_empty(), "export allégé : les textures posées à côté des modèles gardés le sont aussi")
 
 
 static func _read_keep() -> Dictionary:
@@ -77,6 +78,31 @@ static func _missing_literals(keep: Dictionary) -> Array:
 				if _in_pack(path) and not keep.has(path):
 					missing.append(path)
 					printerr("  modèle cité mais absent de la liste : ", path)
+
+	return missing
+
+
+## Godot extrait les textures embarquées d'un modèle en fichiers « <Modele>_*.png » à côté de lui :
+## la scène importée les recharge à l'exécution, donc elles doivent partir avec le modèle.
+static func _missing_companions(keep: Dictionary) -> Array:
+	var missing := []
+
+	for path: String in keep:
+		if not (path.ends_with(".glb") or path.ends_with(".gltf")):
+			continue
+
+		var folder := path.get_base_dir()
+		var stem := path.get_file().get_basename()
+
+		for item in DirAccess.get_files_at(folder):
+			if item.begins_with(stem + "_") and item.to_lower().ends_with(".png"):
+				var companion := folder.path_join(item)
+
+				if not keep.has(companion):
+					missing.append(companion)
+
+	for path in missing:
+		printerr("  texture d'un modèle gardé absente de la liste : ", path)
 
 	return missing
 

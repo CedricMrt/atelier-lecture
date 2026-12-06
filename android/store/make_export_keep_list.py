@@ -72,6 +72,15 @@ def main():
                         for dep in external_uris(path):
                             keep.add(dep)
 
+                        # Godot extrait les textures embarquées du modèle en fichiers
+                        # « <Modele>_<texture>.png » posés à côté du .glb/.gltf. Ce sont eux que
+                        # la scène importée recharge à l'exécution : sans eux, le personnage est
+                        # introuvable dans l'appli publiée (l'éditeur, lui, les a sous la main).
+                        stem = os.path.splitext(f)[0]
+                        for sibling in os.listdir(root):
+                            if sibling.startswith(stem + "_") and sibling.lower().endswith((".png", ".jpg", ".jpeg")):
+                                keep.add(os.path.join(root, sibling).replace("\\", "/"))
+
     missing = [k for k in keep if not os.path.exists(k)]
     if missing:
         raise SystemExit("Dépendances introuvables : %s" % missing)
