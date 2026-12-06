@@ -80,6 +80,20 @@ Dans la Play Console, rubrique « Contenu de l'appli → ID de publicité » : r
 3. Journal (`adb logcat`) : chercher « Ads : » pour les messages d'avertissement.
 4. Si une classe du plugin est signalée « introuvable » : corriger le nom **uniquement** dans `ad_backend_admob.gd`.
 
+**Aucune pub et le journal dit « réseau : AdMob injoignable » ?** C'est presque toujours un bloqueur de
+publicité, pas l'appli. Le test qui tranche, depuis le PC :
+
+```powershell
+& $adb shell ping -c 2 googleads.g.doubleclick.net   # → 127.0.0.1 = bloqué
+& $adb shell settings get global private_dns_specifier
+```
+
+Un `DNS privé` du téléphone (Android : *Paramètres → Réseau → DNS privé*), une appli de blocage (AdGuard,
+Blokada…) ou un Pi-hole sur la box renvoient `doubleclick.net` vers `127.0.0.1` : le SDK ne peut alors
+télécharger ni les pubs de test ni les vraies. Couper le filtrage le temps de l'essai (ou passer en 4G),
+puis le remettre. À noter : beaucoup de familles utilisent ce genre de filtrage ; l'appli doit continuer
+à fonctionner sans pub, ce qui est le cas.
+
 ### 6. Avant la publication
 - `data-safety.md` : répondre « Oui » à la collecte (voir ce fichier) ; relire la politique de confidentialité (section 4).
 - Play Console → Contenu de l'appli → **Pubs : oui** ; Public cible : 6-8 ans ; ID de publicité : non.
