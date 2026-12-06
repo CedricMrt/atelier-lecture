@@ -12,6 +12,15 @@ const AdConfig = preload("res://scripts/data/ad_config.gd")
 const MAX_AGE_MS := 50 * 60 * 1000
 const RETRY_MS := 30 * 1000
 
+## Sens des codes d'erreur d'AdMob, pour que le journal soit lisible sans la documentation.
+const ERROR_HINTS := {
+	0: "erreur interne du SDK",
+	1: "requête invalide (vérifier l'ID de l'unité)",
+	2: "réseau : AdMob injoignable (bloqueur de pub, DNS privé, connexion)",
+	3: "pas d'annonce disponible (NO_FILL), réessayer plus tard",
+	9: "application non autorisée par AdMob",
+}
+
 var _started := false
 ## Le SDK Android lève une exception fatale (« MobileAds.initialize must be called before using the
 ## Google Mobile Ads SDK ») si on lui demande une pub avant la fin de son initialisation, et l'appli
@@ -148,7 +157,8 @@ func _on_failed(error = null) -> void:
 	_next_try_at = Time.get_ticks_msec() + RETRY_MS
 	var code: Variant = error.get("code") if error is Object else null
 	var message: Variant = error.get("message") if error is Object else null
-	print("Ads : échec du chargement (code ", code, " — ", message, "). Nouvel essai dans ", RETRY_MS / 1000, " s.")
+	var sens: String = ERROR_HINTS.get(int(code), "code inconnu") if code != null else "sans code"
+	print("Ads : échec du chargement (code ", code, " : ", sens, " — ", message, "). Nouvel essai dans ", RETRY_MS / 1000, " s.")
 
 
 func _discard() -> void:
