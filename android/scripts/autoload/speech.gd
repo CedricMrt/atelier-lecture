@@ -48,6 +48,9 @@ func _french_voice_id() -> String:
 	return fallback
 
 
+## Vrai si l'appareil a une voix française. À n'appeler qu'après une première lecture : sur Android,
+## Godot n'initialise la synthèse qu'à la première demande, et l'interroger avant renvoie une liste
+## vide en imprimant « Text to Speech not initialized ».
 func has_french_voice() -> bool:
 	return not _french_voice_id().is_empty()
 

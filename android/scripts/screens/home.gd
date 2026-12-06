@@ -167,14 +167,11 @@ func _ready() -> void:
 	column.add_child(_make_top_bar(profile))
 	column.add_child(_make_title(profile))
 
-	if not Speech.has_french_voice():
-		var warning := Ui.label(
-			"Aucune voix française n’est installée sur cet appareil : les mots ne pourront pas être dits. Un adulte peut en ajouter une dans les réglages Android (synthèse vocale).",
-			22,
-			Color(1.0, 0.95, 0.70),
-		)
-		warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		column.add_child(warning)
+	# Pas d'avertissement « pas de voix française » ici : sur Android, Godot n'initialise la synthèse
+	# qu'à la première lecture, et l'interroger avant (tts_get_voices) imprime « Text to Speech not
+	# initialized » et renvoie du vide : la fausse alerte s'affichait sur toutes les tablettes.
+	# Tous les mots et consignes ont leur enregistrement (vérifié par les tests), donc la synthèse
+	# n'est qu'un secours.
 
 	var grid := GridContainer.new()
 	grid.columns = 3
