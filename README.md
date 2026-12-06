@@ -14,6 +14,11 @@ Bientôt sur Google Play
 
 ![Le jeu de la course au rythme : le personnage court derrière le buggy sur une route de campagne](android/assets/images/captures/rythme.png)
 
+
+| Le pont des castors | Les mots mêlés | Dedans ou pas ? |
+|---|---|---|
+| ![Le pont des castors](android/assets/images/captures/castors.png) | ![Les mots mêlés](android/assets/images/captures/mots-meles.png) | ![Dedans ou pas ?](android/assets/images/captures/dedans.png) |
+
 ## Les six jeux
 
 | Jeu | Ce qu'on y travaille |
