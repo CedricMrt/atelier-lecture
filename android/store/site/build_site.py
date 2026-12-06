@@ -34,6 +34,10 @@ SITE_URL = "https://cedricmrt.github.io/atelier-lecture/"
 # Exemple : "https://play.google.com/store/apps/details?id=io.github.cedricmrt.lettresenquete"
 PLAY_STORE_URL = ""
 
+# Lien de soutien (Ko-fi, Liberapay, GitHub Sponsors, PayPal.me…) : le bloc « Soutenir le projet »
+# n'apparaît sur le site que lorsque cette adresse est renseignée. Laisser vide en attendant.
+DONATION_URL = ""
+
 META_DESC = "Six jeux de lecture pour les enfants de 5 à 8 ans : écouter les sons, repérer les lettres, construire des mots. Sans compte, sans achat intégré."
 
 # Les six jeux, dans l'ordre de la page. « capture » = nom du fichier dans assets/images/captures/.
@@ -234,6 +238,14 @@ details p{margin:12px 0 2px;color:var(--muted);font-size:.97rem}
 .cta-band p{position:relative;margin:0 auto 26px;max-width:54ch;color:rgba(255,255,255,.92)}
 .cta-band .play{position:relative}
 
+/* Soutien */
+.support{display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px;box-shadow:var(--shadow-sm)}
+.support .heart{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;background:rgba(232,84,26,.12);color:var(--accent)}
+.support .heart svg{width:26px;height:26px}
+.support .texte{flex:1 1 340px}
+.support h2{margin:0 0 6px;font-size:1.3rem}
+.support p{margin:0;color:var(--muted);font-size:.98rem}
+
 /* Pied de page */
 footer.site{margin-top:30px;padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 footer.site .inner{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
@@ -291,6 +303,7 @@ TRI = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="
 SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/></svg>'
 PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>'
 SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>'
+HEART = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5S4.5 16 2.6 11.6C1.4 8.7 3.3 5.6 6.3 5.1c1.8-.3 3.6.5 4.7 2l1 1.3 1-1.3c1.1-1.5 2.9-2.3 4.7-2 3 .5 4.9 3.6 3.7 6.5C19.5 16 12 20.5 12 20.5z"/></svg>'
 LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>'
 
 
@@ -408,6 +421,27 @@ def save_logo(src: Path, dst: Path, size: int, background=None) -> None:
             canvas = Image.new("RGBA", (size, size), background)
             canvas.paste(im, ((size - im.width) // 2, (size - im.height) // 2), im)
             canvas.convert("RGB").save(dst, "PNG", optimize=True)
+
+
+def support_block() -> str:
+    """Bloc « Soutenir le projet » : n'apparaît que lorsque DONATION_URL est renseignée."""
+    if not DONATION_URL:
+        return ""
+    return f"""<section id="soutenir" style="padding-top:0">
+  <div class="wrap">
+    <div class="support">
+      <span class="heart">{HEART}</span>
+      <div class="texte">
+        <h2>L'application reste gratuite</h2>
+        <p>Pas de compte, pas de publicité personnalisée : les illustrations, les voix et les mises à jour
+        sont financées par les familles qui veulent bien y contribuer.</p>
+      </div>
+      <a class="btn btn-primary" href="{html.escape(DONATION_URL)}" target="_blank" rel="noopener">Soutenir le projet</a>
+    </div>
+  </div>
+</section>
+
+"""
 
 
 def build_home() -> str:
@@ -537,7 +571,7 @@ def build_home() -> str:
   </div>
 </section>
 
-<section id="telecharger" style="padding-top:0">
+""" + support_block() + """<section id="telecharger" style="padding-top:0">
   <div class="wrap">
     <div class="cta-band">
       <h2>Bientôt dans le Google Play Store</h2>
