@@ -6,8 +6,11 @@ extends Control
 signal play(game_id: String)
 signal change_player
 signal open_shop
+## Demande d'ouverture de l'écran « Soutenir le projet » (pourboire, après la question d'adulte).
+signal open_support
 
 const Ui = preload("res://scripts/ui/ui.gd")
+const AdultGate = preload("res://scripts/ui/adult_gate.gd")
 const AvatarView = preload("res://scripts/ui/avatar_view.gd")
 const StarView = preload("res://scripts/ui/star_view.gd")
 const Games = preload("res://scripts/data/games.gd")
@@ -239,8 +242,46 @@ func _make_top_bar(profile: Dictionary) -> HBoxContainer:
 	stars.add_child(Ui.label(str(profile["stars"]), 32, Ui.DARK_TEXT))
 	top.add_child(_make_pill(stars))
 
+	top.add_child(_make_support_button())
 	top.add_child(_make_shop_button(not bool(profile.get("shop_seen", false))))
 	return top
+
+
+## Cœur discret, à côté de la boutique : il ouvre la question d'adulte avant l'écran de soutien.
+## Rien n'est montré à l'enfant (pas de prix, pas de message) avant cette question.
+func _make_support_button() -> Button:
+	var button := Ui.button("", 28, Color(0.62, 0.24, 0.42))
+	button.custom_minimum_size = Vector2(72, 72)
+	button.tooltip_text = "Soutenir le projet"
+
+	var heart := HeartIcon.new()
+	button.add_child(heart)
+	heart.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	button.pressed.connect(func() -> void:
+		AdultGate.open(self, "Soutenir le projet", func() -> void: open_support.emit())
+	)
+	return button
+
+
+## Petit cœur dessiné (aucune police à charger, aucun emoji).
+class HeartIcon extends Control:
+	func _init() -> void:
+		custom_minimum_size = Vector2(72, 72)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var color := Color(1, 1, 1, 0.95)
+		var cx := size.x * 0.5
+		var cy := size.y * 0.44
+		var r := size.x * 0.125
+		draw_circle(Vector2(cx - r * 0.95, cy - r * 0.35), r, color)
+		draw_circle(Vector2(cx + r * 0.95, cy - r * 0.35), r, color)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(cx - r * 1.92, cy),
+			Vector2(cx + r * 1.92, cy),
+			Vector2(cx, cy + r * 2.1),
+		]), color)
 
 
 func _make_shop_button(show_badge: bool) -> Button:

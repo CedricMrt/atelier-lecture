@@ -15,6 +15,7 @@ const WordsearchTests = preload("res://tests/wordsearch_tests.gd")
 const BridgeTests = preload("res://tests/bridge_tests.gd")
 const RythmeTests = preload("res://tests/rythme_tests.gd")
 const ExportTests = preload("res://tests/export_tests.gd")
+const Billing = preload("res://scripts/autoload/billing.gd")
 
 var failures := 0
 
@@ -30,6 +31,7 @@ func check(condition: bool, label: String) -> void:
 func _init() -> void:
 	test_progression()
 	test_ad_rules()
+	test_tip()
 	test_volcano()
 	test_voice_files()
 	test_score_rules()
@@ -58,6 +60,22 @@ func test_progression() -> void:
 
 	var second := Progression.apply_result(first, {"game_id": "volcan", "stars": 1, "accuracy": 0.7}, 2000)
 	check(second["plays"] == 2 and second["best_stars"] == 2, "le meilleur nombre d'étoiles est conservé")
+
+
+## Le pourboire : l'identifiant du produit est celui créé dans la Play Console, et le prix affiché
+## est celui que renvoie la boutique (jamais un prix écrit en dur dans l'appli).
+func test_tip() -> void:
+	check(Billing.PRODUCT_ID == "soutenir", "pourboire : l'identifiant du produit est « soutenir »")
+	check(Billing.price_from({"price": "1,99 €"}) == "1,99 €", "pourboire : prix lu dans « price »")
+	check(Billing.price_from({"one_time_purchase_offer_details": {"formatted_price": "2,49 €"}}) == "2,49 €", "pourboire : prix lu dans l'offre imbriquée")
+	check(Billing.price_from({}) == "", "pourboire : pas de prix inventé quand la boutique ne répond pas")
+
+	# L'écran de soutien appelle l'autoload « Billing » : sans cette ligne dans project.godot,
+	# il ne se charge plus (et l'erreur n'apparaît qu'à l'ouverture de l'écran).
+	check(str(ProjectSettings.get_setting("autoload/Billing", "")) != "", "pourboire : l'autoload Billing est enregistré")
+
+	var plugins: PackedStringArray = ProjectSettings.get_setting("editor_plugins/enabled", PackedStringArray())
+	check(plugins.has("res://addons/GodotGooglePlayBilling/plugin.cfg"), "pourboire : le plugin de facturation Google Play est activé")
 
 
 func test_ad_rules() -> void:

@@ -39,7 +39,7 @@ PLAY_STORE_URL = ""
 # le site n'appelle aucun service extérieur. Laisser vide pour masquer le bloc.
 DONATION_URL = "https://liberapay.com/11zerocool/donate"
 
-META_DESC = "Six jeux de lecture pour les enfants de 5 à 8 ans : écouter les sons, repérer les lettres, construire des mots. Sans compte, sans achat intégré."
+META_DESC = "Six jeux de lecture pour les enfants de 5 à 8 ans : écouter les sons, repérer les lettres, construire des mots. Sans compte, sans achat pour jouer."
 
 # Les six jeux, dans l'ordre de la page. « capture » = nom du fichier dans assets/images/captures/.
 GAMES = [
@@ -102,7 +102,7 @@ PARENTS = [
 
 FAQ = [
     ("L'application est-elle gratuite ?",
-     "Oui. Elle est gratuite et ne contient aucun achat intégré : les étoiles de la boutique se gagnent uniquement en jouant."),
+     "Oui. Rien ne s'achète pour jouer : les étoiles de la boutique se gagnent uniquement en jouant. Un adulte peut, s'il le souhaite, laisser un pourboire depuis l'application ; cela ne débloque aucun contenu."),
     ("Faut-il une connexion Internet ?",
      "Non. Tous les jeux, les voix et la progression fonctionnent hors ligne. Seules les publicités, si elles sont activées, ont besoin d'une connexion."),
     ("Y a-t-il de la publicité ?",
@@ -509,7 +509,7 @@ def build_home() -> str:
       </div>
       <ul class="trust">
         <li>""" + CHECK + """Sans compte</li>
-        <li>""" + CHECK + """Sans achat intégré</li>
+        <li>""" + CHECK + """Aucun achat pour jouer</li>
         <li>""" + CHECK + """Fonctionne hors ligne</li>
       </ul>
     </div>

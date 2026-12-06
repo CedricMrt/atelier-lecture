@@ -30,6 +30,7 @@ config/icon="res://assets/images/logo_appli.png"
 
 [autoload]
 
+Billing="*res://scripts/autoload/billing.gd"
 Profiles="*res://scripts/autoload/profiles.gd"
 Speech="*res://scripts/autoload/speech.gd"
 Ads="*res://scripts/autoload/ads.gd"
@@ -44,7 +45,7 @@ window/handheld/orientation=4
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/admob/plugin.cfg", "res://addons/no_ad_id/plugin.cfg", "res://addons/slim_export/plugin.cfg")
+enabled=PackedStringArray("res://addons/admob/plugin.cfg", "res://addons/GodotGooglePlayBilling/plugin.cfg", "res://addons/no_ad_id/plugin.cfg", "res://addons/slim_export/plugin.cfg")
 
 [gui]
 

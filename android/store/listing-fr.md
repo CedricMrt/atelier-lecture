@@ -39,7 +39,7 @@ UN NIVEAU QUI S'ADAPTE
 Chaque jeu propose trois niveaux. Plus l'enfant réussit, plus les mots deviennent longs. S'il hésite, le jeu reste simple et l'aide arrive au bon moment. Des étoiles récompensent chaque réussite, et les bonnes réponses enchaînées rapportent encore plus.
 
 UNE BOUTIQUE POUR SE FAIRE PLAISIR
-Avec les étoiles gagnées en jouant, l'enfant habille son personnage : chapeaux, capes, objets, et même de nouveaux personnages. Aucun achat avec de l'argent réel.
+Avec les étoiles gagnées en jouant, l'enfant habille son personnage : chapeaux, capes, objets, et même de nouveaux personnages. Aucun achat avec de l'argent réel : les étoiles se gagnent uniquement en jouant.
 
 PLUSIEURS JOUEURS SUR LA MÊME TABLETTE
 Chaque enfant choisit son personnage et retrouve sa progression : parfait à la maison pour les frères et sœurs, ou en classe quand les tablettes sont partagées.
@@ -67,7 +67,7 @@ Lettres en Quête est un jeu pour s'entraîner et se faire plaisir. Il ne rempla
 | Adresse e-mail de contact (publique sur la fiche) | atelierlecture11@gmail.com |
 | Site web (facultatif) | https://cedricmrt.github.io/atelier-lecture/ |
 | Politique de confidentialité | https://cedricmrt.github.io/atelier-lecture/confidentialite.html |
-| Appli gratuite | Oui |
+| Appli gratuite | Oui (avec un pourboire facultatif) |
 
 ## Réponses à « Contenu de l'appli »
 
@@ -77,7 +77,7 @@ Lettres en Quête est un jeu pour s'entraîner et se faire plaisir. Il ne rempla
 | L'appli attire-t-elle les enfants ? | Oui |
 | Programme Familles | Oui, appli destinée aux enfants : SDK publicitaires auto-certifiés « Familles » uniquement |
 | Contient des publicités | **Oui** (dès que le SDK est branché) |
-| Achats intégrés | Non |
+| Achats intégrés | **Oui** — un pourboire facultatif « Soutenir le projet » (1,99 €), réservé aux adultes (question de calcul), qui ne débloque aucun contenu |
 | Accès à un compte, connexion | Non (aucun compte) |
 | Autorisations sensibles (localisation, contacts, micro, caméra…) | Aucune |
 | Appli d'actualités, gouvernementale, finance, santé | Non |
@@ -87,7 +87,8 @@ Lettres en Quête est un jeu pour s'entraîner et se faire plaisir. Il ne rempla
 
 Catégorie « Application de référence, d'actualités ou éducative » (ou « Jeu » si Google l'impose).
 Réponses prévues : aucune violence, aucun contenu sexuel, aucun langage grossier, aucune substance,
-aucun jeu d'argent, **pas de partage de position**, **pas d'interaction entre utilisateurs**, **pas d'achats numériques**.
+aucun jeu d'argent, **pas de partage de position**, **pas d'interaction entre utilisateurs**. **Achats numériques : oui, mais**
+uniquement un pourboire facultatif, réservé aux adultes, sans contenu débloqué — à déclarer tel quel dans le questionnaire.
 Points à déclarer honnêtement : la boutique propose des accessoires de personnage de style fantaisie (épées, haches, arcs), et la Chasse aux fantômes
 consiste à toucher des fantômes dessinés avec un rayon, sans sang ni combat. Réponds aux questions telles qu'elles sont posées :
 si le questionnaire retient de la « violence fantastique légère », la note peut passer de PEGI 3 à **PEGI 7**, ce qui reste compatible avec le public visé.
